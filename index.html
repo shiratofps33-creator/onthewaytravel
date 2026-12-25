@@ -137,6 +137,32 @@
     .btn-green { background: #15803d; color: #fff; border-color: #22c55e; }
     .btn-green:hover { background: #166534; }
 
+    /* Hızlı Tarih Filtreleri */
+    .quick-filters {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .quick-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .quick-btn:hover { border-color: var(--accent); }
+    .quick-btn.active {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
     .container {
       padding: 12px 14px;
       max-width: 100%;
@@ -274,7 +300,8 @@
     }
     tr.status-BİTTİ .rn-link,
     tr.status-BİTTİ .time-cell,
-    tr.status-BİTTİ .name-cell {
+    tr.status-BİTTİ .name-cell,
+    tr.status-BİTTİ .flight-link {
       color: #09090b !important;
     }
 
@@ -288,13 +315,41 @@
     }
     tr.status-NOSHOW .rn-link,
     tr.status-NOSHOW .time-cell,
-    tr.status-NOSHOW .name-cell {
+    tr.status-NOSHOW .name-cell,
+    tr.status-NOSHOW .flight-link {
       color: #ffffff !important;
     }
 
     .rn-link { color: var(--accent); font-weight: 700; cursor: pointer; }
     .time-cell { color: var(--accent); font-weight: 700; }
     .name-cell { color: #38bdf8; font-weight: 700; }
+
+    /* Uçuş Takip Linki */
+    .flight-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: all 0.15s;
+    }
+    .flight-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+    }
+    tr.status-BİTTİ .flight-link {
+      background: rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+    tr.status-NOSHOW .flight-link {
+      background: rgba(0, 0, 0, 0.25);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
 
     .cell-select, .cell-input {
       background: rgba(9, 9, 11, 0.85);
@@ -409,13 +464,28 @@
     }
 
     .stat-card {
-      background: var(--bg-card);
+      background: #0c0c0f;
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 14px;
     }
     .stat-card .label { color: var(--text-muted); font-size: 11px; text-transform: uppercase; margin-bottom: 4px; }
     .stat-card .val { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .stat-card .sub {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kasa-section-title {
+      margin: 16px 0 10px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
 
     .empty-state {
       text-align: center;
@@ -438,6 +508,8 @@
       .smart-bar { flex-direction: column; align-items: stretch; }
       .smart-bar .btn { width: 100%; justify-content: center; min-height: 40px; }
       .filter-row > * { flex: 1 1 140px; }
+      .quick-filters { width: 100%; }
+      .quick-btn { flex: 1; text-align: center; }
     }
   </style>
 </head>
@@ -484,8 +556,15 @@
       </div>
 
       <div class="filter-row">
+        <!-- Günlük Hızlı Filtre Butonları -->
+        <div class="quick-filters">
+          <button class="quick-btn" id="qf-today" onclick="setQuickDate('today')">Bugün</button>
+          <button class="quick-btn" id="qf-tomorrow" onclick="setQuickDate('tomorrow')">Yarın</button>
+          <button class="quick-btn active" id="qf-all" onclick="setQuickDate('all')">Tümü</button>
+        </div>
+
         <input type="text" id="searchInput" placeholder="İsim, RN, otel, uçuş ara..." oninput="renderTables()" />
-        <input type="date" id="dateFilter" onchange="renderTables()" />
+        <input type="date" id="dateFilter" onchange="onManualDateChange()" />
         <select id="statusFilter" onchange="renderTables()">
           <option value="ALL">Durum: Tümü (Aktif)</option>
           <option value="HAZIR">HAZIR</option>
@@ -694,8 +773,8 @@
     <section id="view-kasa" class="view">
       <div class="stats-grid" id="kasaStats"></div>
       <div class="form-card" style="max-width:100%;">
-        <h3 style="margin-bottom:10px; color:var(--accent);">Döviz Bazlı Toplam Tahsilat</h3>
-        <div id="kasaBreakdown" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:10px;"></div>
+        <div class="kasa-section-title" style="margin-top:0;">Döviz Bazlı Toplam Tahsilat, Kaptan Hakediş &amp; Net Kalan</div>
+        <div id="kasaBreakdown" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px;"></div>
       </div>
     </section>
 
@@ -781,6 +860,45 @@
       return isoDate;
     }
 
+    function getLocalIsoDate(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function setQuickDate(mode) {
+      const dateInput = document.getElementById('dateFilter');
+      document.querySelectorAll('.quick-btn').forEach(b => b.classList.remove('active'));
+
+      if (mode === 'today') {
+        dateInput.value = getLocalIsoDate(0);
+        document.getElementById('qf-today').classList.add('active');
+      } else if (mode === 'tomorrow') {
+        dateInput.value = getLocalIsoDate(1);
+        document.getElementById('qf-tomorrow').classList.add('active');
+      } else {
+        dateInput.value = '';
+        document.getElementById('qf-all').classList.add('active');
+      }
+      renderTables();
+    }
+
+    function onManualDateChange() {
+      const val = document.getElementById('dateFilter').value;
+      document.querySelectorAll('.quick-btn').forEach(b => b.classList.remove('active'));
+      if (!val) {
+        document.getElementById('qf-all').classList.add('active');
+      } else if (val === getLocalIsoDate(0)) {
+        document.getElementById('qf-today').classList.add('active');
+      } else if (val === getLocalIsoDate(1)) {
+        document.getElementById('qf-tomorrow').classList.add('active');
+      }
+      renderTables();
+    }
+
     function stripTQ(text) {
       if (!text) return '';
       return text
@@ -797,6 +915,34 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Uçuş kodu algılama & Flightradar24 linki
+    function renderFlightCell(flightRaw) {
+      const val = (flightRaw || '').trim().toUpperCase();
+      if (!val) return '';
+      // Örn: EZY2146, PC5014, LS1701, TK2410 vb.
+      if (/^[A-Z]{2,3}\d{2,4}[A-Z]?$/.test(val)) {
+        const url = `https://www.flightradar24.com/${encodeURIComponent(val)}`;
+        return `<a class="flight-link" href="${url}" target="_blank" rel="noopener noreferrer" title="Flightradar24'te uçuşu takip et">${escapeHtml(val)} ✈️</a>`;
+      }
+      return escapeHtml(val);
+    }
+
+    // Hakediş metnini sayı ve döviz olarak ayrıştır
+    function parseHakedis(text) {
+      if (!text) return null;
+      const str = String(text).trim();
+      const m = str.match(/(\d+(?:[.,]\d+)?)\s*(£|gbp|pound|€|eur|euro|\$|usd|dolar|tl|try)?/i);
+      if (!m) return null;
+      const amount = parseFloat(m[1].replace(',', '.'));
+      if (isNaN(amount) || amount <= 0) return null;
+      const rawCur = (m[2] || 'TL').toUpperCase();
+      let currency = 'TL';
+      if (rawCur.includes('£') || rawCur.includes('GBP') || rawCur.includes('POUND')) currency = '£';
+      else if (rawCur.includes('€') || rawCur.includes('EUR')) currency = '€';
+      else if (rawCur.includes('$') || rawCur.includes('USD') || rawCur.includes('DOLAR')) currency = '$';
+      return { amount, currency };
+    }
+
     // =========================================================
     // 3. TABLO ÇİZİMİ
     // =========================================================
@@ -806,7 +952,7 @@
       const safeFrom = escapeHtml(r.from || '');
       const safeTo = escapeHtml(r.to || '');
       const safeAgency = escapeHtml(r.agency || '');
-      const safeFlight = escapeHtml(r.flight || '');
+      const flightHtml = renderFlightCell(r.flight);
       const safeNotes = escapeHtml(stripTQ(r.notes || ''));
 
       return `
@@ -822,7 +968,7 @@
           </td>
           <td>${escapeHtml(formatDateShort(r.date))}</td>
           <td class="time-cell">${escapeHtml(r.time)}</td>
-          <td>${safeFlight}</td>
+          <td>${flightHtml}</td>
           <td>${safeAgency}</td>
           <td>${safeFrom}</td>
           <td>${safeTo}</td>
@@ -879,7 +1025,7 @@
       const activeBody = document.getElementById('activeTableBody');
       activeBody.innerHTML = filteredActive.length
         ? filteredActive.map(buildRowHtml).join('')
-        : `<tr><td colspan="17" class="empty-state">Henüz aktif rezervasyon yok. Yukarıdan <strong>PDF YÜKLE</strong> veya <strong>+ YENİ REZERVASYON</strong> ile ekleyebilirsin.</td></tr>`;
+        : `<tr><td colspan="17" class="empty-state">Bu filtreye uygun aktif rezervasyon yok. Yukarıdan <strong>PDF YÜKLE</strong>, <strong>+ YENİ REZERVASYON</strong> veya <strong>Tümü</strong> butonunu kullanabilirsin.</td></tr>`;
 
       const closedBody = document.getElementById('closedTableBody');
       closedBody.innerHTML = closedList.length
@@ -900,19 +1046,38 @@
         <div class="stat-card"><div class="label">NOSHOW</div><div class="val" style="color:#ef4444;">${noshowJobs}</div></div>
       `;
 
-      const totals = { '£': 0, '€': 0, '$': 0, 'TL': 0 };
+      const income = { '£': 0, '€': 0, '$': 0, 'TL': 0 };
+      const payout = { '£': 0, '€': 0, '$': 0, 'TL': 0 };
+
       reservations.forEach(r => {
         const cur = r.currency || '£';
-        if (totals[cur] === undefined) totals[cur] = 0;
-        totals[cur] += Number(r.amount || 0);
+        if (income[cur] === undefined) income[cur] = 0;
+        income[cur] += Number(r.amount || 0);
+
+        const h = parseHakedis(r.hakedis);
+        if (h) {
+          if (payout[h.currency] === undefined) payout[h.currency] = 0;
+          payout[h.currency] += h.amount;
+        }
       });
 
-      document.getElementById('kasaBreakdown').innerHTML = Object.entries(totals).map(([cur, val]) => `
-        <div class="stat-card">
-          <div class="label">Toplam (${cur})</div>
-          <div class="val" style="color:var(--green);">${formatMoney(val, cur)}</div>
-        </div>
-      `).join('');
+      const currencies = ['£', '€', '$', 'TL'];
+      document.getElementById('kasaBreakdown').innerHTML = currencies.map(cur => {
+        const inc = income[cur] || 0;
+        const pay = payout[cur] || 0;
+        const net = inc - pay;
+        const netColor = net >= 0 ? 'var(--green)' : '#f87171';
+        return `
+          <div class="stat-card">
+            <div class="label">Net Kalan (${cur})</div>
+            <div class="val" style="color:${netColor};">${formatMoney(net, cur)}</div>
+            <div class="sub">
+              <span>Tahsilat: <strong style="color:var(--text);">${formatMoney(inc, cur)}</strong></span>
+              <span>Kaptan Hakediş: <strong style="color:#fb923c;">- ${formatMoney(pay, cur)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function updateField(id, field, value) {
@@ -943,6 +1108,8 @@
       document.getElementById('searchInput').value = '';
       document.getElementById('dateFilter').value = '';
       document.getElementById('statusFilter').value = 'ALL';
+      document.querySelectorAll('.quick-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('qf-all').classList.add('active');
       renderTables();
     }
 
