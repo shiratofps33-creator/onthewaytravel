@@ -7,7 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>onthewaytravel agency</title>
+  <title>ONTHEWAYTRAVEL</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M16 42L28 20h8l12 22h-6l-2.5-5h-15L22 42h-6zm10.5-10h11L32 21.5 26.5 32z' fill='none'/%3E%3Cpath d='M14 40c6-12 18-16 36-18-8 6-14 14-16 24-4-6-10-8-20-6z' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='21' r='3' fill='%23facc15'/%3E%3C/svg%3E" />
   <!-- PDF.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -702,6 +703,94 @@
       .nr-subrow .nr-label { padding-top: 0; }
     }
 
+
+    /* Tıklanabilir Mektup (Not) İkonu */
+    .note-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 240px;
+    }
+    .note-env-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      flex-shrink: 0;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .note-env-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: scale(1.1);
+    }
+    .note-env-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+    .note-text-preview {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Hızlı Not Modalı */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+    .modal-backdrop.show {
+      display: flex;
+    }
+    .modal-box {
+      background: #141417;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 440px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .modal-box h3 {
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .modal-box textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #0c0c0f;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 7px;
+      padding: 10px;
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .modal-box textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     /* Mobil Uyum */
     @media (max-width: 768px) {
       .topbar { padding: 8px 10px; }
@@ -722,8 +811,19 @@
   <!-- Üst Menü -->
   <header class="topbar">
     <div class="brand">
-      <span>🚐</span>
-      <span>VIP TRANSFER SİSTEMİ</span>
+      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="otwGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="#09090b"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#otwGrad)" stroke-width="3"/>
+        <path d="M14 40c6-12 18-16 36-18-8 6-14 14-16 24-4-6-10-8-20-6z" fill="url(#otwGrad)"/>
+        <circle cx="44" cy="21" r="3" fill="#facc15"/>
+      </svg>
+      <span style="letter-spacing:0.8px;">ONTHEWAYTRAVEL</span>
     </div>
 
     <nav class="nav-tabs">
@@ -1113,6 +1213,19 @@
 
   </main>
 
+  <div id="noteModal" class="modal-backdrop" onclick="if(event.target===this) closeNoteModal()">
+    <div class="modal-box">
+      <h3 id="noteModalTitle">Operasyon / Şoför Notu</h3>
+      <input type="hidden" id="noteModalId" value="" />
+      <textarea id="noteModalText" placeholder="Notunuzu buraya yazın..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn" style="color:#fca5a5; border-color:#7f1d1d;" onclick="clearNoteFromModal()">Temizle</button>
+        <button type="button" class="btn" onclick="closeNoteModal()">İptal</button>
+        <button type="button" class="btn btn-green" onclick="saveNoteFromModal()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1309,6 +1422,45 @@
         .trim();
     }
 
+
+    function formatPaxDisplay(r) {
+      if (r.paxDisplay) return r.paxDisplay;
+      if (typeof r.adult === 'number' && typeof r.child === 'number') {
+        return r.child > 0 ? `${r.adult}+${r.child}` : String(r.adult);
+      }
+      return String(r.pax || 1);
+    }
+
+    function openNoteModal(id) {
+      const r = reservations.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('noteModalId').value = r.id;
+      document.getElementById('noteModalTitle').textContent = `Not: ${r.name || ''} (RN: ${r.rn})`;
+      document.getElementById('noteModalText').value = stripTQ(r.notes || '');
+      document.getElementById('noteModal').classList.add('show');
+      setTimeout(() => document.getElementById('noteModalText').focus(), 50);
+    }
+
+    function closeNoteModal() {
+      document.getElementById('noteModal').classList.remove('show');
+    }
+
+    function saveNoteFromModal() {
+      const id = document.getElementById('noteModalId').value;
+      const r = reservations.find(x => x.id === id);
+      if (!r) return;
+      pushUndoSnapshot(`${r.rn} not düzenleme`);
+      r.notes = stripTQ(document.getElementById('noteModalText').value.trim());
+      saveData();
+      closeNoteModal();
+      showToast(r.notes ? 'Not kaydedildi (kırmızı mektup).' : 'Not temizlendi (beyaz mektup).', 'success', true);
+    }
+
+    function clearNoteFromModal() {
+      document.getElementById('noteModalText').value = '';
+      saveNoteFromModal();
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -1380,7 +1532,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 0 0 5.84 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.84h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.85 9.85 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
             </button>
           </td>
-          <td style="text-align:center;">${escapeHtml(r.pax)}</td>
+          <td style="text-align:center;">${escapeHtml(formatPaxDisplay(r))}</td>
           <td>${escapeHtml(r.vehicle || 'VITO')}</td>
           <td>
             <select class="cell-select" onchange="updateField('${r.id}', 'driver', this.value)">
@@ -1393,7 +1545,17 @@
               onchange="updateField('${r.id}', 'hakedis', this.value)" />
           </td>
           <td style="font-weight:700;">${escapeHtml(formatMoney(r.amount, r.currency))}</td>
-          <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis;" title="${safeNotes}">${safeNotes}</td>
+          <td>
+            <div class="note-cell" title="${safeNotes || 'Not eklemek için tıklayın'}">
+              <button type="button" class="note-env-btn" onclick="openNoteModal('${r.id}')" title="${safeNotes ? 'Notu görüntüle / düzenle' : 'Not ekle'}">
+                ${safeNotes
+                  ? `<svg viewBox="0 0 24 24" fill="#ef4444" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.2.2L12 11.4 19.8 5.2H4.2zM20 7.6l-7.4 5.9a1 1 0 0 1-1.2 0L4 7.6V19h16V7.6z"/></svg>`
+                  : `<svg viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>`
+                }
+              </button>
+              <span class="note-text-preview" onclick="openNoteModal('${r.id}')">${safeNotes}</span>
+            </div>
+          </td>
           <td>
             <button class="icon-btn" title="Düzenle" onclick="editReservation('${r.id}')">✏️</button>
             <button class="icon-btn" title="Sil" onclick="deleteReservation('${r.id}')">🗑</button>
@@ -1652,7 +1814,8 @@
       document.getElementById('f_flight').value = r.flight || '';
       const agSel = document.getElementById('f_agency');
       if ([...agSel.options].some(o => o.value === r.agency)) agSel.value = r.agency;
-      document.getElementById('f_pax').value = String(r.pax || 1);
+      document.getElementById('f_pax').value = String(r.adult !== undefined ? r.adult : (r.pax || 1));
+      document.getElementById('f_child').value = String(r.child || 0);
       document.getElementById('f_from').value = r.from || 'ANTALYA AIRPORT';
       document.getElementById('f_to').value = r.to || '';
       document.getElementById('f_hotel').value = r.to || '';
@@ -1681,7 +1844,10 @@
       const lastName = document.getElementById('f_last_name').value.trim();
       const name = `${firstName} ${lastName}`.trim().toUpperCase() || 'MİSAFİR';
       const phone = document.getElementById('f_phone').value.trim();
-      const pax = (parseInt(document.getElementById('f_pax').value, 10) || 1) + (parseInt(document.getElementById('f_child').value, 10) || 0);
+      const adult = parseInt(document.getElementById('f_pax').value, 10) || 1;
+      const child = parseInt(document.getElementById('f_child').value, 10) || 0;
+      const pax = adult + child;
+      const paxDisplay = child > 0 ? `${adult}+${child}` : String(adult);
       const vehicle = document.getElementById('f_vehicle').value;
       const agency = document.getElementById('f_agency').value.trim().toUpperCase();
       const flight = document.getElementById('f_flight').value.trim().toUpperCase();
@@ -1697,7 +1863,7 @@
           pushUndoSnapshot(`${reservations[idx].rn} düzenleme`);
           reservations[idx] = {
             ...reservations[idx],
-            date, time, from, to, name, phone, pax, vehicle, agency, flight, amount, currency, notes
+            date, time, from, to, name, phone, pax, adult, child, paxDisplay, vehicle, agency, flight, amount, currency, notes
           };
           saveData();
           showToast('Rezervasyon güncellendi.', 'success', true);
@@ -1707,7 +1873,7 @@
           id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           rn: getNextRN(),
           status: 'HAZIR',
-          date, time, flight, agency, from, to, name, phone, pax, vehicle,
+          date, time, flight, agency, from, to, name, phone, pax, adult, child, paxDisplay, vehicle,
           driver: '', hakedis: '', amount, currency, notes
         });
 
@@ -1731,7 +1897,7 @@
             agency,
             from: to,
             to: from || 'ANTALYA AIRPORT',
-            name, phone, pax, vehicle,
+            name, phone, pax, adult, child, paxDisplay, vehicle,
             driver: '', hakedis: '',
             amount: retAmount,
             currency: retCurrency,
