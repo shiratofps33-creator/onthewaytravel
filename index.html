@@ -553,38 +553,35 @@
     .toast-undo-btn:hover { background: #0ea5e9; }
 
 
-    /* Yeni Rezervasyon (Modern, Ferah, Yorucu Olmayan Koyu Tema) */
+    /* Yeni Rezervasyon (Koyu Tema - İki Kolonlu Düzen) */
     .nr-wrapper {
-      background: #121215;
+      background: #141417;
       border: 1px solid #27272a;
-      border-radius: 14px;
-      padding: 24px 26px;
-      max-width: 1080px;
+      border-radius: 10px;
+      padding: 18px 20px;
+      max-width: 1120px;
       margin: 0 auto;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .nr-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #222227;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .nr-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--text);
-      letter-spacing: -0.2px;
     }
     .btn-quick-rez {
       background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
       color: #09090b;
       border: 1px solid #fbbf24;
       padding: 8px 16px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.3px;
@@ -592,124 +589,117 @@
     }
     .btn-quick-rez:hover { filter: brightness(1.08); }
 
-    .nr-section-card {
-      background: #18181c;
-      border: 1px solid #27272a;
-      border-radius: 11px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-    .nr-section-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .nr-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px 16px;
-    }
-    .nr-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px 16px;
-    }
-    .nr-field {
+    .nr-table {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .nr-field.span-2 {
-      grid-column: span 2;
-    }
-    .nr-field.full {
-      grid-column: 1 / -1;
+    .nr-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 14px;
     }
     .nr-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      color: #a1a1aa;
-      letter-spacing: 0.3px;
+      color: #d4d4d8;
     }
     .nr-label .req { color: #f87171; margin-left: 2px; }
     .nr-controls {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      width: 100%;
     }
-    .nr-field input,
-    .nr-field select,
-    .nr-field textarea {
-      width: 100%;
-      background: #0d0d10;
+    .nr-controls input,
+    .nr-controls select,
+    .nr-controls textarea {
+      background: #0c0c0f;
       color: #f4f4f5;
-      border: 1px solid #2e2e35;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 13px;
-      min-height: 40px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      font-family: inherit;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      min-height: 36px;
     }
-    .nr-field input:focus,
-    .nr-field select:focus,
-    .nr-field textarea:focus {
+    .nr-controls input:focus,
+    .nr-controls select:focus,
+    .nr-controls textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
     }
-    .nr-field textarea {
-      min-height: 76px;
-      resize: vertical;
+    .nr-note-warn {
+      font-size: 11px;
+      color: #a1a1aa;
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 14px 0 16px;
     }
+    .nr-note-warn u { color: #e4e4e7; }
 
     .nr-split {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    .nr-col {
-      background: #18181c;
-      border: 1px solid #27272a;
-      border-radius: 11px;
-      padding: 18px 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid #27272a;
     }
     .nr-col h4 {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--accent);
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
     }
-    .nr-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 18px;
-      align-items: center;
+    .nr-subrow {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      align-items: start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .nr-subrow .nr-label { padding-top: 8px; }
+    .nr-subrow textarea {
+      width: 45%;
+      min-width: 180px;
+      min-height: 46px;
+      resize: vertical;
+      background: #0c0c0f;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .nr-subrow textarea:focus {
+      outline: none;
+      border-color: var(--accent);
     }
     .nr-save-btn {
       background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
       color: #fff;
       border: 1px solid #4ade80;
-      padding: 11px 32px;
-      border-radius: 8px;
+      padding: 10px 28px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.3px;
       cursor: pointer;
     }
     .nr-save-btn:hover { filter: brightness(1.08); }
 
     @media (max-width: 820px) {
-      .nr-wrapper { padding: 16px; }
-      .nr-grid, .nr-grid-2 { grid-template-columns: 1fr; }
-      .nr-field.span-2 { grid-column: span 1; }
-      .nr-split { grid-template-columns: 1fr !important; }
+      .nr-row { grid-template-columns: 1fr; gap: 5px; }
+      .nr-split { grid-template-columns: 1fr; gap: 16px; }
+      .nr-subrow { grid-template-columns: 1fr; gap: 4px; }
+      .nr-subrow .nr-label { padding-top: 0; }
+      .nr-subrow textarea { width: 100%; }
     }
 
     /* Tıklanabilir Mektup (Not) İkonu */
@@ -964,39 +954,34 @@
 
         <input type="hidden" id="editId" value="" />
 
-        <!-- Genel Transfer Bilgileri -->
-        <div class="nr-section-card">
-          <div class="nr-section-title">Transfer Bilgileri</div>
-          <div class="nr-grid">
-            <div class="nr-field">
-              <label class="nr-label">Acente <span class="req">*</span></label>
-              <select id="f_agency">
+        <div class="nr-table">
+          <!-- Acente -->
+          <div class="nr-row">
+            <label class="nr-label">Acente <span class="req">*</span></label>
+            <div class="nr-controls">
+              <select id="f_agency" style="min-width:220px;">
                 <option value="onthewaytravel">onthewaytravel</option>
                 <option value="Server Korkut">Server Korkut</option>
               </select>
             </div>
+          </div>
 
-            <div class="nr-field">
-              <label class="nr-label">Yön <span class="req">*</span></label>
-              <select id="f_direction" onchange="toggleReturnCol()">
+          <!-- Yön -->
+          <div class="nr-row">
+            <label class="nr-label">Yön <span class="req">*</span></label>
+            <div class="nr-controls">
+              <select id="f_direction" style="min-width:220px;" onchange="toggleReturnCol()">
                 <option value="ONE_WAY" selected>Tek Yön Transfer</option>
                 <option value="ROUND_TRIP">Çift Yön Transfer</option>
               </select>
             </div>
+          </div>
 
-            <div class="nr-field">
-              <label class="nr-label">Araç</label>
-              <select id="f_vehicle">
-                <option value="VITO">VITO</option>
-                <option value="SPRINTER">SPRINTER</option>
-                <option value="AMBULANS KASA">AMBULANS KASA</option>
-                <option value="MAYBACH">MAYBACH</option>
-              </select>
-            </div>
-
-            <div class="nr-field">
-              <label class="nr-label">Nereden</label>
-              <select id="f_from">
+          <!-- Nereden / Nereye -->
+          <div class="nr-row">
+            <label class="nr-label">Nereden / Nereye</label>
+            <div class="nr-controls">
+              <select id="f_from" style="min-width:220px;">
                 <option value="ANTALYA AIRPORT">ANTALYA AIRPORT</option>
                 <option value="ADRASAN">ADRASAN</option>
                 <option value="AKSU">AKSU</option>
@@ -1046,11 +1031,7 @@
                 <option value="TOSMUR">TOSMUR</option>
                 <option value="TÜRKLER">TÜRKLER</option>
               </select>
-            </div>
-
-            <div class="nr-field">
-              <label class="nr-label">Nereye</label>
-              <select id="f_to">
+              <select id="f_to" style="min-width:170px;">
                 <option value="ANTALYA AIRPORT">ANTALYA AIRPORT</option>
                 <option value="ADRASAN">ADRASAN</option>
                 <option value="AKSU">AKSU</option>
@@ -1101,36 +1082,51 @@
                 <option value="TÜRKLER">TÜRKLER</option>
               </select>
             </div>
+          </div>
 
-            <div class="nr-field">
-              <label class="nr-label">Hotel <span class="req">*</span></label>
-              <input type="text" id="f_hotel" placeholder="Otel adı" />
+          <!-- Hotel -->
+          <div class="nr-row">
+            <label class="nr-label">Hotel <span class="req">*</span></label>
+            <div class="nr-controls">
+              <input type="text" id="f_hotel" placeholder="Otel adı" style="width:100%; max-width:520px;" />
             </div>
           </div>
-        </div>
 
-        <!-- Yolcu Bilgileri -->
-        <div class="nr-section-card">
-          <div class="nr-section-title">Yolcu Bilgileri</div>
-          <div class="nr-grid">
-            <div class="nr-field">
-              <label class="nr-label">Ad</label>
-              <input type="text" id="f_first_name" placeholder="AD" />
+          <!-- Araç -->
+          <div class="nr-row">
+            <label class="nr-label">Araç</label>
+            <div class="nr-controls">
+              <select id="f_vehicle" style="min-width:220px;">
+                <option value="VITO">VITO</option>
+                <option value="SPRINTER">SPRINTER</option>
+                <option value="AMBULANS KASA">AMBULANS KASA</option>
+                <option value="MAYBACH">MAYBACH</option>
+              </select>
             </div>
+          </div>
 
-            <div class="nr-field">
-              <label class="nr-label">Soyad</label>
-              <input type="text" id="f_last_name" placeholder="SOYAD" />
+          <!-- Telefon / Kişi Sayısı -->
+          <div class="nr-row">
+            <label class="nr-label">Telefon / Kişi Sayısı <span class="req">*</span></label>
+            <div class="nr-controls">
+              <input type="text" id="f_phone" placeholder="+44... / +90..." style="min-width:190px;" />
+              <select id="f_pax" style="width:68px;" title="Yetişkin">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option><option value="12">12</option><option value="16">16</option>
+              </select>
+              <select id="f_child" style="width:68px;" title="Çocuk">
+                <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              </select>
             </div>
+          </div>
 
-            <div class="nr-field">
-              <label class="nr-label">Telefon <span class="req">*</span></label>
-              <input type="text" id="f_phone" placeholder="+44... / +90..." />
-            </div>
-
-            <div class="nr-field">
-              <label class="nr-label">Ülke</label>
-              <select id="f_country">
+          <!-- Yolcular -->
+          <div class="nr-row">
+            <label class="nr-label">Yolcular</label>
+            <div class="nr-controls">
+              <select id="f_country" style="min-width:110px;">
                 <option value="TR">Türkiye</option>
                 <option value="GB">İngiltere</option>
                 <option value="DE">Almanya</option>
@@ -1138,45 +1134,32 @@
                 <option value="NL">Hollanda</option>
                 <option value="OTHER">Diğer</option>
               </select>
-            </div>
-
-            <div class="nr-field">
-              <label class="nr-label">Hitap</label>
-              <select id="f_title">
+              <select id="f_title" style="width:82px;">
                 <option value="Bay">Bay</option>
                 <option value="Bayan">Bayan</option>
                 <option value="Çocuk">Çocuk</option>
               </select>
-            </div>
-
-            <div class="nr-field">
-              <label class="nr-label">Kişi Sayısı (Yetişkin / Çocuk)</label>
-              <div class="nr-controls">
-                <select id="f_pax" title="Yetişkin">
-                  <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                  <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-                  <option value="7">7</option><option value="8">8</option><option value="9">9</option>
-                  <option value="10">10</option><option value="12">12</option><option value="16">16</option>
-                </select>
-                <select id="f_child" title="Çocuk">
-                  <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                </select>
-              </div>
+              <input type="text" id="f_first_name" placeholder="AD" style="min-width:120px;" />
+              <input type="text" id="f_last_name" placeholder="SOYAD" style="min-width:120px;" />
             </div>
           </div>
+        </div>
+
+        <div class="nr-note-warn">
+          Operation Note bölümü <u>sadece bizim personelimiz</u> tarafından görülebilir. Eğer Şoförün görmesini istediğiniz bir notunuz var ise, lütfen <u>driver note</u> bölümünü kullanınız.
         </div>
 
         <!-- GELİŞ & DÖNÜŞ BİLGİSİ -->
         <div class="nr-split">
           <!-- GELİŞ BİLGİSİ -->
           <div class="nr-col">
-            <h4>Geliş Bilgisi</h4>
-            <div class="nr-grid-2">
-              <div class="nr-field span-2">
-                <label class="nr-label">Geliş Tarihi / Saati</label>
-                <div class="nr-controls">
-                  <input type="date" id="f_date" onclick="this.showPicker && this.showPicker()" style="flex:1.4;" />
-                  <select id="f_hour" title="Saat" style="flex:0.7;">
+            <h4>GELİŞ BİLGİSİ</h4>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Geliş Tarihi / Saati</label>
+              <div class="nr-controls">
+                <input type="date" id="f_date" onclick="this.showPicker && this.showPicker()" />
+                <select id="f_hour" title="Saat" style="width:68px;">
                   <option value="00">00</option>
                   <option value="01">01</option>
                   <option value="02">02</option>
@@ -1201,9 +1184,9 @@
                   <option value="21">21</option>
                   <option value="22">22</option>
                   <option value="23">23</option>
-                  </select>
-                  <span style="color:#a1a1aa; font-weight:700;">:</span>
-                  <select id="f_minute" title="Dakika" style="flex:0.7;">
+                </select>
+                <span style="color:#a1a1aa; font-weight:700;">:</span>
+                <select id="f_minute" title="Dakika" style="width:68px;">
                   <option value="00">00</option>
                   <option value="05">05</option>
                   <option value="10">10</option>
@@ -1216,61 +1199,62 @@
                   <option value="45">45</option>
                   <option value="50">50</option>
                   <option value="55">55</option>
-                  </select>
-                </div>
+                </select>
               </div>
+            </div>
 
-              <div class="nr-field">
-                <label class="nr-label">Uçuş / Oda No <span class="req">*</span></label>
-                <input type="text" id="f_flight" />
+            <div class="nr-subrow">
+              <label class="nr-label">Uçuş / Oda No <span class="req">*</span></label>
+              <div class="nr-controls">
+                <input type="text" id="f_flight" style="width:130px;" />
               </div>
+            </div>
 
-              <div class="nr-field">
-                <label class="nr-label">Bebe Koltuğu / Yükseltici</label>
-                <div class="nr-controls">
-                  <select id="f_baby_seat">
-                    <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                  </select>
-                  <select id="f_booster">
-                    <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                  </select>
-                </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Bebe Koltuğu / Yükseltici</label>
+              <div class="nr-controls">
+                <select id="f_baby_seat" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+                <select id="f_booster" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
               </div>
+            </div>
 
-              <div class="nr-field span-2">
-                <label class="nr-label">Müşteri Ödeme</label>
-                <div class="nr-controls">
-                  <input type="text" inputmode="decimal" id="f_amount" value="" style="flex:1.2;" />
-                  <select id="f_pay_currency" onkeydown="currencyShortcut(event, this)" style="flex:0.8;">
-                    <option value="TL">TL</option>
-                    <option value="£">£</option>
-                    <option value="€">€</option>
-                    <option value="$">$</option>
-                  </select>
-                </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Müşteri Ödeme</label>
+              <div class="nr-controls">
+                <input type="text" inputmode="decimal" id="f_amount" value="" style="width:95px;" />
+                <select id="f_pay_currency" onkeydown="currencyShortcut(event, this)" style="width:76px;">
+                  <option value="TL">TL</option>
+                  <option value="£">£</option>
+                  <option value="€">€</option>
+                  <option value="$">$</option>
+                </select>
               </div>
+            </div>
 
-              <div class="nr-field full">
-                <label class="nr-label">Şoför Notu</label>
-                <textarea id="f_driver_note"></textarea>
-              </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Şoför Notu</label>
+              <textarea id="f_driver_note"></textarea>
+            </div>
 
-              <div class="nr-field full">
-                <label class="nr-label">Operasyon Notu</label>
-                <textarea id="f_notes"></textarea>
-              </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Operasyon Notu</label>
+              <textarea id="f_notes"></textarea>
             </div>
           </div>
 
           <!-- DÖNÜŞ BİLGİSİ -->
           <div class="nr-col" id="returnCol" style="display:none;">
-            <h4>Dönüş Bilgisi</h4>
-            <div class="nr-grid-2">
-              <div class="nr-field span-2">
-                <label class="nr-label">Dönüş Tarihi / Saati</label>
-                <div class="nr-controls">
-                  <input type="date" id="f_ret_date" onclick="this.showPicker && this.showPicker()" style="flex:1.4;" />
-                  <select id="f_ret_hour" title="Saat" style="flex:0.7;">
+            <h4>DÖNÜŞ BİLGİSİ</h4>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Dönüş Tarihi / Saati</label>
+              <div class="nr-controls">
+                <input type="date" id="f_ret_date" onclick="this.showPicker && this.showPicker()" />
+                <select id="f_ret_hour" title="Saat" style="width:68px;">
                   <option value="00">00</option>
                   <option value="01">01</option>
                   <option value="02">02</option>
@@ -1295,9 +1279,9 @@
                   <option value="21">21</option>
                   <option value="22">22</option>
                   <option value="23">23</option>
-                  </select>
-                  <span style="color:#a1a1aa; font-weight:700;">:</span>
-                  <select id="f_ret_minute" title="Dakika" style="flex:0.7;">
+                </select>
+                <span style="color:#a1a1aa; font-weight:700;">:</span>
+                <select id="f_ret_minute" title="Dakika" style="width:68px;">
                   <option value="00">00</option>
                   <option value="05">05</option>
                   <option value="10">10</option>
@@ -1310,54 +1294,55 @@
                   <option value="45">45</option>
                   <option value="50">50</option>
                   <option value="55">55</option>
-                  </select>
-                </div>
+                </select>
               </div>
+            </div>
 
-              <div class="nr-field">
-                <label class="nr-label">Uçuş / Oda No</label>
-                <input type="text" id="f_ret_flight" />
+            <div class="nr-subrow">
+              <label class="nr-label">Uçuş / Oda No</label>
+              <div class="nr-controls">
+                <input type="text" id="f_ret_flight" style="width:130px;" />
               </div>
+            </div>
 
-              <div class="nr-field">
-                <label class="nr-label">Bebe Koltuğu / Yükseltici</label>
-                <div class="nr-controls">
-                  <select id="f_ret_baby_seat">
-                    <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                  </select>
-                  <select id="f_ret_booster">
-                    <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                  </select>
-                </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Bebe Koltuğu / Yükseltici</label>
+              <div class="nr-controls">
+                <select id="f_ret_baby_seat" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+                <select id="f_ret_booster" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
               </div>
+            </div>
 
-              <div class="nr-field span-2">
-                <label class="nr-label">Müşteri Ödeme</label>
-                <div class="nr-controls">
-                  <input type="text" inputmode="decimal" id="f_ret_amount" value="" style="flex:1.2;" />
-                  <select id="f_ret_currency" onkeydown="currencyShortcut(event, this)" style="flex:0.8;">
-                    <option value="TL">TL</option>
-                    <option value="£">£</option>
-                    <option value="€">€</option>
-                    <option value="$">$</option>
-                  </select>
-                </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Müşteri Ödeme</label>
+              <div class="nr-controls">
+                <input type="text" inputmode="decimal" id="f_ret_amount" value="" style="width:95px;" />
+                <select id="f_ret_currency" onkeydown="currencyShortcut(event, this)" style="width:76px;">
+                  <option value="TL">TL</option>
+                  <option value="£">£</option>
+                  <option value="€">€</option>
+                  <option value="$">$</option>
+                </select>
               </div>
+            </div>
 
-              <div class="nr-field full">
-                <label class="nr-label">Şoför Notu</label>
-                <textarea id="f_ret_driver_note"></textarea>
-              </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Şoför Not</label>
+              <textarea id="f_ret_driver_note"></textarea>
+            </div>
 
-              <div class="nr-field full">
-                <label class="nr-label">Operasyon Notu</label>
-                <textarea id="f_ret_notes"></textarea>
-              </div>
+            <div class="nr-subrow">
+              <label class="nr-label">Operasyon Not</label>
+              <textarea id="f_ret_notes"></textarea>
             </div>
           </div>
         </div>
 
-        <div class="nr-actions">
+        <div style="display:flex; gap:10px; margin-top:14px;">
           <button type="button" class="nr-save-btn" onclick="saveReservationForm()">KAYDET</button>
           <button type="button" class="btn" onclick="resetForm(); switchTab('rez');">İPTAL</button>
         </div>
