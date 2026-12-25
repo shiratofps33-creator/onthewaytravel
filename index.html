@@ -551,6 +551,143 @@
     }
     .toast-undo-btn:hover { background: #0ea5e9; }
 
+
+    /* Yeni Rezervasyon (Koyu Tema - İki Kolonlu Düzen) */
+    .nr-wrapper {
+      background: #141417;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 18px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .nr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .nr-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .btn-quick-rez {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #09090b;
+      border: 1px solid #fbbf24;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+    .btn-quick-rez:hover { filter: brightness(1.08); }
+
+    .nr-table {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .nr-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 14px;
+    }
+    .nr-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d4d4d8;
+    }
+    .nr-label .req { color: #f87171; margin-left: 2px; }
+    .nr-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .nr-controls input,
+    .nr-controls select,
+    .nr-controls textarea {
+      background: #0c0c0f;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      min-height: 36px;
+    }
+    .nr-controls input:focus,
+    .nr-controls select:focus,
+    .nr-controls textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .nr-note-warn {
+      font-size: 11px;
+      color: #a1a1aa;
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin: 14px 0 16px;
+    }
+    .nr-note-warn u { color: #e4e4e7; }
+
+    .nr-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid #27272a;
+    }
+    .nr-col h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    .nr-subrow {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      align-items: start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .nr-subrow .nr-label { padding-top: 8px; }
+    .nr-subrow textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+    }
+    .nr-save-btn {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #fff;
+      border: 1px solid #4ade80;
+      padding: 10px 28px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nr-save-btn:hover { filter: brightness(1.08); }
+
+    @media (max-width: 820px) {
+      .nr-row { grid-template-columns: 1fr; gap: 5px; }
+      .nr-split { grid-template-columns: 1fr; gap: 16px; }
+      .nr-subrow { grid-template-columns: 1fr; gap: 4px; }
+      .nr-subrow .nr-label { padding-top: 0; }
+    }
+
     /* Mobil Uyum */
     @media (max-width: 768px) {
       .topbar { padding: 8px 10px; }
@@ -572,7 +709,7 @@
   <header class="topbar">
     <div class="brand">
       <span>🚐</span>
-      <span>VIP TRANSFER SİSTEMİ</span>
+      <span>onthewaytransfer</span>
     </div>
 
     <nav class="nav-tabs">
@@ -697,134 +834,259 @@
 
     <!-- 3. YENİ REZERVASYON FORMU -->
     <section id="view-yeni" class="view">
-      <div class="form-card">
-        <h3 style="margin-bottom:14px; color:var(--accent);" id="formTitle">Yeni Rezervasyon Ekle</h3>
+      <div class="nr-wrapper">
+        <div class="nr-header">
+          <div class="nr-title" id="formTitle">Yeni Rezervasyon</div>
+          <button type="button" class="btn-quick-rez" onclick="quickFocusRez()">⚡ HIZLI REZERVASYON EKLE</button>
+        </div>
+
         <input type="hidden" id="editId" value="" />
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Transfer Yönü</label>
-            <select id="f_direction" onchange="toggleReturnBox()">
-              <option value="ONE_WAY">Tek Yön Transfer</option>
-              <option value="ROUND_TRIP">Gidiş - Dönüş Transfer</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Tarih</label>
-            <input type="date" id="f_date" required />
-          </div>
-          <div class="form-group">
-            <label>Saat (Pick-up)</label>
-            <input type="time" id="f_time" required />
-          </div>
-
-          <div class="form-group">
-            <label>Uçak / Oda No</label>
-            <input type="text" id="f_flight" placeholder="Örn: LS1701" />
-          </div>
-          <div class="form-group">
-            <label>Acente / Rehber</label>
-            <input type="text" id="f_agency" placeholder="Örn: SERVER KORKUT" />
-          </div>
-          <div class="form-group">
-            <label>Kişi Sayısı (PAX)</label>
-            <input type="number" id="f_pax" min="1" value="1" />
-          </div>
-
-          <div class="form-group">
-            <label>Nereden</label>
-            <input type="text" id="f_from" value="ANTALYA AIRPORT" />
-          </div>
-          <div class="form-group">
-            <label>Nereye</label>
-            <input type="text" id="f_to" placeholder="Otel veya havalimanı" />
-          </div>
-          <div class="form-group">
-            <label>Araç Tipi</label>
-            <select id="f_vehicle">
-              <option value="VITO">VITO</option>
-              <option value="SPRINTER">SPRINTER</option>
-              <option value="SEDAN">SEDAN</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Yolcu Adı</label>
-            <input type="text" id="f_name" placeholder="Ad Soyad" />
-          </div>
-          <div class="form-group">
-            <label>Telefon</label>
-            <input type="text" id="f_phone" placeholder="+44..." />
-          </div>
-          <div class="form-group">
-            <label>Tutar & Döviz</label>
-            <div style="display:flex; gap:6px;">
-              <input type="number" step="0.01" id="f_amount" value="0" style="flex:1;" />
-              <select id="f_currency" style="width:76px;">
-                <option value="£">£ (GBP)</option>
-                <option value="€">€ (EUR)</option>
-                <option value="$">$ (USD)</option>
-                <option value="TL">TL</option>
+        <div class="nr-table">
+          <!-- Acente / Ödeme -->
+          <div class="nr-row">
+            <label class="nr-label">Acente / Ödeme <span class="req">*</span></label>
+            <div class="nr-controls">
+              <select id="f_agency" style="min-width:220px;">
+                <option value="BLACK CAB LUXURY TRAVEL">BLACK CAB LUXURY TRAVEL</option>
+                <option value="SERVER KORKUT">SERVER KORKUT</option>
+                <option value="STEVIE">STEVIE</option>
+                <option value="DİĞER">DİĞER</option>
+              </select>
+              <select id="f_payment_type" style="min-width:170px;">
+                <option value="Nakit">Nakit</option>
+                <option value="Kart">Kart</option>
+                <option value="Havale">Havale / EFT</option>
+                <option value="Acente Ödemesi">Acente Ödemesi</option>
               </select>
             </div>
           </div>
 
-          <div class="form-group">
-            <label>Kaptan</label>
-            <select id="f_driver">
-              <option value="">-----</option>
-              <option value="JOKER">JOKER</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Kaptan Hakediş</label>
-            <input type="text" id="f_hakedis" placeholder="Örn: 1500 TL" />
-          </div>
-          <div class="form-group">
-            <label>Durum</label>
-            <select id="f_status">
-              <option value="HAZIR">HAZIR</option>
-              <option value="BİTTİ">BİTTİ</option>
-              <option value="NOSHOW">NOSHOW</option>
-            </select>
+          <!-- Yön / Tip -->
+          <div class="nr-row">
+            <label class="nr-label">Yön / Tip <span class="req">*</span></label>
+            <div class="nr-controls">
+              <select id="f_direction" style="min-width:220px;" onchange="toggleReturnCol()">
+                <option value="ROUND_TRIP">Çift Yön Transfer</option>
+                <option value="ONE_WAY">Tek Yön Transfer</option>
+              </select>
+              <select id="f_transfer_type" style="min-width:170px;">
+                <option value="Private Transfer">Private Transfer</option>
+                <option value="VIP Transfer">VIP Transfer</option>
+                <option value="Shuttle">Shuttle</option>
+              </select>
+            </div>
           </div>
 
-          <div class="form-group full">
-            <label>Notlar</label>
-            <input type="text" id="f_notes" placeholder="Özel notlar..." />
+          <!-- Nereden / Nereye -->
+          <div class="nr-row">
+            <label class="nr-label">Nereden / Nereye</label>
+            <div class="nr-controls">
+              <input type="text" id="f_from" value="ANTALYA AIRPORT" list="locList" style="min-width:220px;" />
+              <input type="text" id="f_to" value="BELEK" list="locList" style="min-width:170px;" />
+              <datalist id="locList">
+                <option value="ANTALYA AIRPORT"></option>
+                <option value="BELEK"></option>
+                <option value="LARA"></option>
+                <option value="KONYAALTI"></option>
+                <option value="KEMER"></option>
+                <option value="SIDE"></option>
+                <option value="ALANYA"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <!-- Hotel -->
+          <div class="nr-row">
+            <label class="nr-label">Hotel <span class="req">*</span></label>
+            <div class="nr-controls">
+              <input type="text" id="f_hotel" placeholder="Otel adı (örn: Adalya Elite Lara)" style="width:100%; max-width:520px;" />
+            </div>
+          </div>
+
+          <!-- Araç / Para Birimi / Acente Ref. -->
+          <div class="nr-row">
+            <label class="nr-label">Araç / Para Birimi / Acente Ref.</label>
+            <div class="nr-controls">
+              <select id="f_vehicle" style="min-width:220px;">
+                <option value="VITO">VITO - 6 Pax</option>
+                <option value="SPRINTER">SPRINTER - 16 Pax</option>
+                <option value="SEDAN">SEDAN - 3 Pax</option>
+              </select>
+              <input type="text" id="f_agency_ref" placeholder="Acente Ref." style="width:100px;" />
+              <select id="f_currency" style="width:78px;" onchange="syncCurrencyLabel()">
+                <option value="TL">TL</option>
+                <option value="£">£ (GBP)</option>
+                <option value="€">€ (EUR)</option>
+                <option value="$">$ (USD)</option>
+              </select>
+              <span style="font-size:12px; color:#a1a1aa;" id="salePriceLabel">Satış Fiyatı : TL</span>
+              <input type="number" step="0.01" id="f_sale_price" value="0" style="width:95px;" />
+            </div>
+          </div>
+
+          <!-- Telefon / Mail / Kişi Sayısı -->
+          <div class="nr-row">
+            <label class="nr-label">Telefon / Mail / Kişi Sayısı <span class="req">*</span></label>
+            <div class="nr-controls">
+              <input type="text" id="f_phone" placeholder="+44... / +90..." style="min-width:190px;" />
+              <input type="email" id="f_email" placeholder="Mail adresi (opsiyonel)" style="min-width:190px;" />
+              <select id="f_pax" style="width:68px;" title="Yetişkin">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                <option value="10">10</option><option value="12">12</option><option value="16">16</option>
+              </select>
+              <select id="f_child" style="width:68px;" title="Çocuk">
+                <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Yolcular -->
+          <div class="nr-row">
+            <label class="nr-label">Yolcular</label>
+            <div class="nr-controls">
+              <select id="f_country" style="min-width:110px;">
+                <option value="TR">Türkiye</option>
+                <option value="GB">İngiltere</option>
+                <option value="DE">Almanya</option>
+                <option value="RU">Rusya</option>
+                <option value="NL">Hollanda</option>
+                <option value="OTHER">Diğer</option>
+              </select>
+              <select id="f_title" style="width:82px;">
+                <option value="Bay">Bay</option>
+                <option value="Bayan">Bayan</option>
+                <option value="Çocuk">Çocuk</option>
+              </select>
+              <input type="text" id="f_passport" placeholder="Pasaport / ID" style="width:115px;" />
+              <input type="text" id="f_first_name" placeholder="AD" style="min-width:120px;" />
+              <input type="text" id="f_last_name" placeholder="SOYAD" style="min-width:120px;" />
+            </div>
           </div>
         </div>
 
-        <!-- Gidiş-Dönüş Kutusu -->
-        <div id="returnBox" class="return-box">
-          <h4>🔁 Dönüş Bilgisi (Otomatik 2. Satır Oluşturulur)</h4>
-          <div class="form-grid" style="margin-bottom:0;">
-            <div class="form-group">
-              <label>Dönüş Tarihi</label>
-              <input type="date" id="f_ret_date" />
+        <div class="nr-note-warn">
+          Operation Note bölümü <u>sadece bizim personelimiz</u> tarafından görülebilir. Eğer Şoförün görmesini istediğiniz bir notunuz var ise, lütfen <u>driver note</u> bölümünü kullanınız.
+        </div>
+
+        <!-- GELİŞ & DÖNÜŞ BİLGİSİ -->
+        <div class="nr-split">
+          <!-- GELİŞ BİLGİSİ -->
+          <div class="nr-col">
+            <h4>GELİŞ BİLGİSİ</h4>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Geliş Tarihi / Saati</label>
+              <div class="nr-controls">
+                <input type="date" id="f_date" />
+                <input type="time" id="f_time" value="12:00" />
+              </div>
             </div>
-            <div class="form-group">
-              <label>Dönüş Saati</label>
-              <input type="time" id="f_ret_time" />
+
+            <div class="nr-subrow">
+              <label class="nr-label">Uçuş / Oda No <span class="req">*</span></label>
+              <div class="nr-controls">
+                <input type="text" id="f_flight" placeholder="Örn: LS895" style="width:100%;" />
+              </div>
             </div>
-            <div class="form-group">
-              <label>Dönüş Uçuş No</label>
-              <input type="text" id="f_ret_flight" placeholder="Örn: EZY2146" />
+
+            <div class="nr-subrow">
+              <label class="nr-label">Bebe Koltuğu / Yükseltici</label>
+              <div class="nr-controls">
+                <select id="f_baby_seat" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+                <select id="f_booster" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+              </div>
             </div>
-            <div class="form-group">
-              <label>Dönüş Tutarı</label>
-              <input type="number" step="0.01" id="f_ret_amount" value="0" />
+
+            <div class="nr-subrow">
+              <label class="nr-label">Müşteri Ödeme</label>
+              <div class="nr-controls">
+                <input type="number" step="0.01" id="f_amount" value="0" style="width:95px;" />
+                <select id="f_pay_currency" style="width:76px;">
+                  <option value="TL">TL</option>
+                  <option value="£">£</option>
+                  <option value="€">€</option>
+                  <option value="$">$</option>
+                </select>
+              </div>
             </div>
-            <div class="form-group" style="grid-column: span 2;">
-              <label>Dönüş Notu</label>
-              <input type="text" id="f_ret_notes" value="DÖNÜŞ" />
+
+            <div class="nr-subrow">
+              <label class="nr-label">Şoför Notu</label>
+              <textarea id="f_driver_note" placeholder="Şoförün göreceği not..."></textarea>
+            </div>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Operasyon Notu</label>
+              <textarea id="f_notes" placeholder="Sadece ofis/operasyon notu..."></textarea>
+            </div>
+          </div>
+
+          <!-- DÖNÜŞ BİLGİSİ -->
+          <div class="nr-col" id="returnCol">
+            <h4>DÖNÜŞ BİLGİSİ</h4>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Dönüş Tarihi / Saati</label>
+              <div class="nr-controls">
+                <input type="date" id="f_ret_date" />
+                <input type="time" id="f_ret_time" value="12:00" />
+              </div>
+            </div>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Uçuş / Oda No</label>
+              <div class="nr-controls">
+                <input type="text" id="f_ret_flight" placeholder="Örn: PC5013" style="width:100%;" />
+              </div>
+            </div>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Bebe Koltuğu / Yükseltici</label>
+              <div class="nr-controls">
+                <select id="f_ret_baby_seat" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+                <select id="f_ret_booster" style="width:68px;">
+                  <option value="">--</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Müşteri Ödeme</label>
+              <div class="nr-controls">
+                <input type="number" step="0.01" id="f_ret_amount" value="0" style="width:95px;" />
+                <select id="f_ret_currency" style="width:76px;">
+                  <option value="TL">TL</option>
+                  <option value="£">£</option>
+                  <option value="€">€</option>
+                  <option value="$">$</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Şoför Not</label>
+              <textarea id="f_ret_driver_note" placeholder="Dönüş şoför notu..."></textarea>
+            </div>
+
+            <div class="nr-subrow">
+              <label class="nr-label">Operasyon Not</label>
+              <textarea id="f_ret_notes" placeholder="Dönüş operasyon notu...">DÖNÜŞ</textarea>
             </div>
           </div>
         </div>
 
-        <div style="display:flex; gap:10px; margin-top:16px;">
-          <button class="btn btn-green" onclick="saveReservationForm()">💾 KAYDET</button>
-          <button class="btn" onclick="resetForm(); switchTab('rez');">İPTAL</button>
+        <div style="display:flex; gap:10px; margin-top:14px;">
+          <button type="button" class="nr-save-btn" onclick="saveReservationForm()">KAYDET</button>
+          <button type="button" class="btn" onclick="resetForm(); switchTab('rez');">İPTAL</button>
         </div>
       </div>
     </section>
@@ -1293,32 +1555,73 @@
     // =========================================================
     // 5. FORM EKLEME / DÜZENLEME
     // =========================================================
+    function toggleReturnCol() {
+      const dir = document.getElementById('f_direction').value;
+      const col = document.getElementById('returnCol');
+      if (col) col.style.opacity = dir === 'ROUND_TRIP' ? '1' : '0.45';
+    }
+
+    function syncCurrencyLabel() {
+      const cur = document.getElementById('f_currency').value;
+      const lbl = document.getElementById('salePriceLabel');
+      if (lbl) lbl.textContent = `Satış Fiyatı : ${cur}`;
+      const p1 = document.getElementById('f_pay_currency');
+      const p2 = document.getElementById('f_ret_currency');
+      if (p1) p1.value = cur;
+      if (p2) p2.value = cur;
+    }
+
+    function quickFocusRez() {
+      resetForm();
+      const first = document.getElementById('f_hotel');
+      if (first) first.focus();
+      showToast('Hızlı rezervasyon girişi hazır.', 'info');
+    }
+
     function resetForm() {
+      const today = getLocalIsoDate(0);
       document.getElementById('editId').value = '';
-      document.getElementById('formTitle').textContent = 'Yeni Rezervasyon Ekle';
-      document.getElementById('f_direction').value = 'ONE_WAY';
-      document.getElementById('f_date').value = '';
-      document.getElementById('f_time').value = '';
-      document.getElementById('f_flight').value = '';
-      document.getElementById('f_agency').value = '';
-      document.getElementById('f_pax').value = '1';
+      document.getElementById('formTitle').textContent = 'Yeni Rezervasyon';
+      document.getElementById('f_agency').value = 'BLACK CAB LUXURY TRAVEL';
+      document.getElementById('f_payment_type').value = 'Nakit';
+      document.getElementById('f_direction').value = 'ROUND_TRIP';
+      document.getElementById('f_transfer_type').value = 'Private Transfer';
       document.getElementById('f_from').value = 'ANTALYA AIRPORT';
-      document.getElementById('f_to').value = '';
+      document.getElementById('f_to').value = 'BELEK';
+      document.getElementById('f_hotel').value = '';
       document.getElementById('f_vehicle').value = 'VITO';
-      document.getElementById('f_name').value = '';
+      document.getElementById('f_agency_ref').value = '';
+      document.getElementById('f_currency').value = 'TL';
+      document.getElementById('f_sale_price').value = '0';
       document.getElementById('f_phone').value = '';
+      document.getElementById('f_email').value = '';
+      document.getElementById('f_pax').value = '1';
+      document.getElementById('f_child').value = '0';
+      document.getElementById('f_country').value = 'TR';
+      document.getElementById('f_title').value = 'Bay';
+      document.getElementById('f_passport').value = '';
+      document.getElementById('f_first_name').value = '';
+      document.getElementById('f_last_name').value = '';
+      document.getElementById('f_date').value = today;
+      document.getElementById('f_time').value = '12:00';
+      document.getElementById('f_flight').value = '';
+      document.getElementById('f_baby_seat').value = '';
+      document.getElementById('f_booster').value = '';
       document.getElementById('f_amount').value = '0';
-      document.getElementById('f_currency').value = '£';
-      document.getElementById('f_driver').value = '';
-      document.getElementById('f_hakedis').value = '';
-      document.getElementById('f_status').value = 'HAZIR';
+      document.getElementById('f_pay_currency').value = 'TL';
+      document.getElementById('f_driver_note').value = '';
       document.getElementById('f_notes').value = '';
-      document.getElementById('f_ret_date').value = '';
-      document.getElementById('f_ret_time').value = '';
+      document.getElementById('f_ret_date').value = today;
+      document.getElementById('f_ret_time').value = '12:00';
       document.getElementById('f_ret_flight').value = '';
+      document.getElementById('f_ret_baby_seat').value = '';
+      document.getElementById('f_ret_booster').value = '';
       document.getElementById('f_ret_amount').value = '0';
+      document.getElementById('f_ret_currency').value = 'TL';
+      document.getElementById('f_ret_driver_note').value = '';
       document.getElementById('f_ret_notes').value = 'DÖNÜŞ';
-      toggleReturnBox();
+      syncCurrencyLabel();
+      toggleReturnCol();
     }
 
     function editReservation(id) {
@@ -1328,67 +1631,79 @@
       document.getElementById('formTitle').textContent = `Rezervasyon Düzenle (RN: ${r.rn})`;
       document.getElementById('f_direction').value = 'ONE_WAY';
       document.getElementById('f_date').value = r.date || '';
-      document.getElementById('f_time').value = r.time || '';
+      document.getElementById('f_time').value = r.time || '12:00';
       document.getElementById('f_flight').value = r.flight || '';
-      document.getElementById('f_agency').value = r.agency || '';
-      document.getElementById('f_pax').value = r.pax || 1;
-      document.getElementById('f_from').value = r.from || '';
+      const agSel = document.getElementById('f_agency');
+      if ([...agSel.options].some(o => o.value === r.agency)) agSel.value = r.agency;
+      document.getElementById('f_pax').value = String(r.pax || 1);
+      document.getElementById('f_from').value = r.from || 'ANTALYA AIRPORT';
       document.getElementById('f_to').value = r.to || '';
+      document.getElementById('f_hotel').value = r.to || '';
       document.getElementById('f_vehicle').value = r.vehicle || 'VITO';
-      document.getElementById('f_name').value = r.name || '';
+      const parts = (r.name || '').trim().split(/\s+/);
+      document.getElementById('f_first_name').value = parts[0] || '';
+      document.getElementById('f_last_name').value = parts.slice(1).join(' ') || '';
       document.getElementById('f_phone').value = r.phone || '';
       document.getElementById('f_amount').value = r.amount || 0;
       document.getElementById('f_currency').value = r.currency || '£';
-      document.getElementById('f_driver').value = r.driver || '';
-      document.getElementById('f_hakedis').value = r.hakedis || '';
-      document.getElementById('f_status').value = r.status || 'HAZIR';
+      document.getElementById('f_pay_currency').value = r.currency || '£';
       document.getElementById('f_notes').value = r.notes || '';
-      toggleReturnBox();
+      toggleReturnCol();
       switchTab('yeni');
     }
 
     function saveReservationForm() {
       const editId = document.getElementById('editId').value;
-      const date = document.getElementById('f_date').value;
-      const time = document.getElementById('f_time').value;
+      const date = document.getElementById('f_date').value || getLocalIsoDate(0);
+      const time = document.getElementById('f_time').value || '12:00';
       const from = document.getElementById('f_from').value.trim();
-      const to = document.getElementById('f_to').value.trim();
-      const name = document.getElementById('f_name').value.trim().toUpperCase();
+      const hotel = document.getElementById('f_hotel').value.trim();
+      const region = document.getElementById('f_to').value.trim();
+      const to = hotel || region || 'OTEL';
+      const firstName = document.getElementById('f_first_name').value.trim();
+      const lastName = document.getElementById('f_last_name').value.trim();
+      const name = `${firstName} ${lastName}`.trim().toUpperCase() || 'MİSAFİR';
       const phone = document.getElementById('f_phone').value.trim();
-      const pax = parseInt(document.getElementById('f_pax').value, 10) || 1;
+      const pax = (parseInt(document.getElementById('f_pax').value, 10) || 1) + (parseInt(document.getElementById('f_child').value, 10) || 0);
       const vehicle = document.getElementById('f_vehicle').value;
       const agency = document.getElementById('f_agency').value.trim().toUpperCase();
       const flight = document.getElementById('f_flight').value.trim().toUpperCase();
-      const amount = parseFloat(document.getElementById('f_amount').value) || 0;
-      const currency = document.getElementById('f_currency').value;
-      const driver = document.getElementById('f_driver').value;
-      const hakedis = document.getElementById('f_hakedis').value.trim();
-      const status = document.getElementById('f_status').value;
-      const notes = stripTQ(document.getElementById('f_notes').value);
+      const amount = parseFloat(document.getElementById('f_amount').value) || parseFloat(document.getElementById('f_sale_price').value) || 0;
+      const currency = document.getElementById('f_pay_currency').value || document.getElementById('f_currency').value || 'TL';
+      const driverNote = document.getElementById('f_driver_note').value.trim();
+      const opNote = document.getElementById('f_notes').value.trim();
+      const notes = stripTQ([driverNote, opNote].filter(Boolean).join(' | '));
 
       if (editId) {
         const idx = reservations.findIndex(r => r.id === editId);
         if (idx !== -1) {
+          pushUndoSnapshot(`${reservations[idx].rn} düzenleme`);
           reservations[idx] = {
             ...reservations[idx],
-            date, time, from, to, name, phone, pax, vehicle, agency, flight, amount, currency, driver, hakedis, status, notes
+            date, time, from, to, name, phone, pax, vehicle, agency, flight, amount, currency, notes
           };
           saveData();
-          showToast('Rezervasyon güncellendi.', 'success');
+          showToast('Rezervasyon güncellendi.', 'success', true);
         }
       } else {
-        const rn = getNextRN();
         reservations.push({
           id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          rn, status, date, time, flight, agency, from, to, name, phone, pax, vehicle, driver, hakedis, amount, currency, notes
+          rn: getNextRN(),
+          status: 'HAZIR',
+          date, time, flight, agency, from, to, name, phone, pax, vehicle,
+          driver: '', hakedis: '', amount, currency, notes
         });
 
         if (document.getElementById('f_direction').value === 'ROUND_TRIP') {
           const retDate = document.getElementById('f_ret_date').value || date;
-          const retTime = document.getElementById('f_ret_time').value || '';
+          const retTime = document.getElementById('f_ret_time').value || '12:00';
           const retFlight = document.getElementById('f_ret_flight').value.trim().toUpperCase();
           const retAmount = parseFloat(document.getElementById('f_ret_amount').value) || 0;
-          const retNotes = stripTQ(document.getElementById('f_ret_notes').value || 'DÖNÜŞ');
+          const retCurrency = document.getElementById('f_ret_currency').value || currency;
+          const retDriverNote = document.getElementById('f_ret_driver_note').value.trim();
+          const retOpNote = document.getElementById('f_ret_notes').value.trim() || 'DÖNÜŞ';
+          const retNotes = stripTQ([retDriverNote, retOpNote].filter(Boolean).join(' | '));
+
           reservations.push({
             id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
             rn: getNextRN(),
@@ -1397,13 +1712,12 @@
             time: retTime,
             flight: retFlight,
             agency,
-            from: to || 'OTEL',
+            from: to,
             to: from || 'ANTALYA AIRPORT',
             name, phone, pax, vehicle,
-            driver: '',
-            hakedis: '',
+            driver: '', hakedis: '',
             amount: retAmount,
-            currency,
+            currency: retCurrency,
             notes: retNotes
           });
         }
