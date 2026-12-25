@@ -979,8 +979,8 @@
             <label class="nr-label">Yön / Tip <span class="req">*</span></label>
             <div class="nr-controls">
               <select id="f_direction" style="min-width:220px;" onchange="toggleReturnCol()">
+                <option value="ONE_WAY" selected>Tek Yön Transfer</option>
                 <option value="ROUND_TRIP">Çift Yön Transfer</option>
-                <option value="ONE_WAY">Tek Yön Transfer</option>
               </select>
               <select id="f_transfer_type" style="min-width:170px;">
                 <option value="Private Transfer">Private Transfer</option>
@@ -994,17 +994,106 @@
           <div class="nr-row">
             <label class="nr-label">Nereden / Nereye</label>
             <div class="nr-controls">
-              <input type="text" id="f_from" value="ANTALYA AIRPORT" list="locList" style="min-width:220px;" />
-              <input type="text" id="f_to" value="BELEK" list="locList" style="min-width:170px;" />
-              <datalist id="locList">
-                <option value="ANTALYA AIRPORT"></option>
-                <option value="BELEK"></option>
-                <option value="LARA"></option>
-                <option value="KONYAALTI"></option>
-                <option value="KEMER"></option>
-                <option value="SIDE"></option>
-                <option value="ALANYA"></option>
-              </datalist>
+              <select id="f_from" style="min-width:220px;">
+                <option value="ANTALYA AIRPORT">ANTALYA AIRPORT</option>
+                <option value="ADRASAN">ADRASAN</option>
+                <option value="AKSU">AKSU</option>
+                <option value="ALANYA">ALANYA</option>
+                <option value="AVSALLAR">AVSALLAR</option>
+                <option value="BELDİBİ">BELDİBİ</option>
+                <option value="BELEK">BELEK</option>
+                <option value="BOĞAZKENT">BOĞAZKENT</option>
+                <option value="ÇAMYUVA">ÇAMYUVA</option>
+                <option value="ÇIRALI">ÇIRALI</option>
+                <option value="ÇOLAKLI">ÇOLAKLI</option>
+                <option value="DEMRE">DEMRE</option>
+                <option value="EVRENSEKİ">EVRENSEKİ</option>
+                <option value="FİNİKE">FİNİKE</option>
+                <option value="GAZİPAŞA">GAZİPAŞA</option>
+                <option value="GÖYNÜK">GÖYNÜK</option>
+                <option value="GÜNDOĞDU">GÜNDOĞDU</option>
+                <option value="İNCEKUM">İNCEKUM</option>
+                <option value="KADRİYE">KADRİYE</option>
+                <option value="KALEİÇİ">KALEİÇİ</option>
+                <option value="KALKAN">KALKAN</option>
+                <option value="KARGICAK">KARGICAK</option>
+                <option value="KAŞ">KAŞ</option>
+                <option value="KEMER">KEMER</option>
+                <option value="KEPEZ">KEPEZ</option>
+                <option value="KESTEL">KESTEL</option>
+                <option value="KİRİŞ">KİRİŞ</option>
+                <option value="KIZILAĞAÇ">KIZILAĞAÇ</option>
+                <option value="KIZILOT">KIZILOT</option>
+                <option value="KONAKLI">KONAKLI</option>
+                <option value="KONYAALTI">KONYAALTI</option>
+                <option value="KUMLUCA">KUMLUCA</option>
+                <option value="KUMKÖY">KUMKÖY</option>
+                <option value="KUNDU">KUNDU</option>
+                <option value="LARA">LARA</option>
+                <option value="MAHMUTLAR">MAHMUTLAR</option>
+                <option value="MANAVGAT">MANAVGAT</option>
+                <option value="MURATPAŞA">MURATPAŞA</option>
+                <option value="OBA">OBA</option>
+                <option value="OKURCALAR">OKURCALAR</option>
+                <option value="OLYMPOS">OLYMPOS</option>
+                <option value="PAYALLAR">PAYALLAR</option>
+                <option value="SİDE">SİDE</option>
+                <option value="SORGUN">SORGUN</option>
+                <option value="TEKİROVA">TEKİROVA</option>
+                <option value="TİTREYENGÖL">TİTREYENGÖL</option>
+                <option value="TOSMUR">TOSMUR</option>
+                <option value="TÜRKLER">TÜRKLER</option>
+              </select>
+              <select id="f_to" style="min-width:170px;">
+                <option value="ANTALYA AIRPORT">ANTALYA AIRPORT</option>
+                <option value="ADRASAN">ADRASAN</option>
+                <option value="AKSU">AKSU</option>
+                <option value="ALANYA">ALANYA</option>
+                <option value="AVSALLAR">AVSALLAR</option>
+                <option value="BELDİBİ">BELDİBİ</option>
+                <option value="BELEK" selected>BELEK</option>
+                <option value="BOĞAZKENT">BOĞAZKENT</option>
+                <option value="ÇAMYUVA">ÇAMYUVA</option>
+                <option value="ÇIRALI">ÇIRALI</option>
+                <option value="ÇOLAKLI">ÇOLAKLI</option>
+                <option value="DEMRE">DEMRE</option>
+                <option value="EVRENSEKİ">EVRENSEKİ</option>
+                <option value="FİNİKE">FİNİKE</option>
+                <option value="GAZİPAŞA">GAZİPAŞA</option>
+                <option value="GÖYNÜK">GÖYNÜK</option>
+                <option value="GÜNDOĞDU">GÜNDOĞDU</option>
+                <option value="İNCEKUM">İNCEKUM</option>
+                <option value="KADRİYE">KADRİYE</option>
+                <option value="KALEİÇİ">KALEİÇİ</option>
+                <option value="KALKAN">KALKAN</option>
+                <option value="KARGICAK">KARGICAK</option>
+                <option value="KAŞ">KAŞ</option>
+                <option value="KEMER">KEMER</option>
+                <option value="KEPEZ">KEPEZ</option>
+                <option value="KESTEL">KESTEL</option>
+                <option value="KİRİŞ">KİRİŞ</option>
+                <option value="KIZILAĞAÇ">KIZILAĞAÇ</option>
+                <option value="KIZILOT">KIZILOT</option>
+                <option value="KONAKLI">KONAKLI</option>
+                <option value="KONYAALTI">KONYAALTI</option>
+                <option value="KUMLUCA">KUMLUCA</option>
+                <option value="KUMKÖY">KUMKÖY</option>
+                <option value="KUNDU">KUNDU</option>
+                <option value="LARA">LARA</option>
+                <option value="MAHMUTLAR">MAHMUTLAR</option>
+                <option value="MANAVGAT">MANAVGAT</option>
+                <option value="MURATPAŞA">MURATPAŞA</option>
+                <option value="OBA">OBA</option>
+                <option value="OKURCALAR">OKURCALAR</option>
+                <option value="OLYMPOS">OLYMPOS</option>
+                <option value="PAYALLAR">PAYALLAR</option>
+                <option value="SİDE">SİDE</option>
+                <option value="SORGUN">SORGUN</option>
+                <option value="TEKİROVA">TEKİROVA</option>
+                <option value="TİTREYENGÖL">TİTREYENGÖL</option>
+                <option value="TOSMUR">TOSMUR</option>
+                <option value="TÜRKLER">TÜRKLER</option>
+              </select>
             </div>
           </div>
 
@@ -1026,14 +1115,14 @@
                 <option value="SEDAN">SEDAN - 3 Pax</option>
               </select>
               <input type="text" id="f_agency_ref" placeholder="Acente Ref." style="width:100px;" />
-              <select id="f_currency" style="width:78px;" onchange="syncCurrencyLabel()">
+              <select id="f_currency" onkeydown="currencyShortcut(event, this)" style="width:78px;" onchange="syncCurrencyLabel()">
                 <option value="TL">TL</option>
                 <option value="£">£ (GBP)</option>
                 <option value="€">€ (EUR)</option>
                 <option value="$">$ (USD)</option>
               </select>
               <span style="font-size:12px; color:#a1a1aa;" id="salePriceLabel">Satış Fiyatı : TL</span>
-              <input type="number" step="0.01" id="f_sale_price" value="0" style="width:95px;" />
+              <input type="number" step="0.01" id="f_sale_price" value="" placeholder="Tutar" style="width:95px;" />
             </div>
           </div>
 
@@ -1091,8 +1180,48 @@
             <div class="nr-subrow">
               <label class="nr-label">Geliş Tarihi / Saati</label>
               <div class="nr-controls">
-                <input type="date" id="f_date" />
-                <input type="time" id="f_time" value="12:00" />
+                <input type="date" id="f_date" onclick="this.showPicker && this.showPicker()" />
+                <select id="f_hour" title="Saat" style="width:68px;">
+                  <option value="00">00</option>
+                  <option value="01">01</option>
+                  <option value="02">02</option>
+                  <option value="03">03</option>
+                  <option value="04">04</option>
+                  <option value="05">05</option>
+                  <option value="06">06</option>
+                  <option value="07">07</option>
+                  <option value="08">08</option>
+                  <option value="09">09</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12" selected>12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                  <option value="20">20</option>
+                  <option value="21">21</option>
+                  <option value="22">22</option>
+                  <option value="23">23</option>
+                </select>
+                <span style="color:#a1a1aa; font-weight:700;">:</span>
+                <select id="f_minute" title="Dakika" style="width:68px;">
+                  <option value="00">00</option>
+                  <option value="05">05</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                  <option value="25">25</option>
+                  <option value="30">30</option>
+                  <option value="35">35</option>
+                  <option value="40">40</option>
+                  <option value="45">45</option>
+                  <option value="50">50</option>
+                  <option value="55">55</option>
+                </select>
               </div>
             </div>
 
@@ -1118,8 +1247,8 @@
             <div class="nr-subrow">
               <label class="nr-label">Müşteri Ödeme</label>
               <div class="nr-controls">
-                <input type="number" step="0.01" id="f_amount" value="0" style="width:95px;" />
-                <select id="f_pay_currency" style="width:76px;">
+                <input type="number" step="0.01" id="f_amount" value="" placeholder="Tutar" style="width:95px;" />
+                <select id="f_pay_currency" onkeydown="currencyShortcut(event, this)" style="width:76px;">
                   <option value="TL">TL</option>
                   <option value="£">£</option>
                   <option value="€">€</option>
@@ -1146,8 +1275,48 @@
             <div class="nr-subrow">
               <label class="nr-label">Dönüş Tarihi / Saati</label>
               <div class="nr-controls">
-                <input type="date" id="f_ret_date" />
-                <input type="time" id="f_ret_time" value="12:00" />
+                <input type="date" id="f_ret_date" onclick="this.showPicker && this.showPicker()" />
+                <select id="f_ret_hour" title="Saat" style="width:68px;">
+                  <option value="00">00</option>
+                  <option value="01">01</option>
+                  <option value="02">02</option>
+                  <option value="03">03</option>
+                  <option value="04">04</option>
+                  <option value="05">05</option>
+                  <option value="06">06</option>
+                  <option value="07">07</option>
+                  <option value="08">08</option>
+                  <option value="09">09</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12" selected>12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                  <option value="20">20</option>
+                  <option value="21">21</option>
+                  <option value="22">22</option>
+                  <option value="23">23</option>
+                </select>
+                <span style="color:#a1a1aa; font-weight:700;">:</span>
+                <select id="f_ret_minute" title="Dakika" style="width:68px;">
+                  <option value="00">00</option>
+                  <option value="05">05</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                  <option value="25">25</option>
+                  <option value="30">30</option>
+                  <option value="35">35</option>
+                  <option value="40">40</option>
+                  <option value="45">45</option>
+                  <option value="50">50</option>
+                  <option value="55">55</option>
+                </select>
               </div>
             </div>
 
@@ -1173,8 +1342,8 @@
             <div class="nr-subrow">
               <label class="nr-label">Müşteri Ödeme</label>
               <div class="nr-controls">
-                <input type="number" step="0.01" id="f_ret_amount" value="0" style="width:95px;" />
-                <select id="f_ret_currency" style="width:76px;">
+                <input type="number" step="0.01" id="f_ret_amount" value="" placeholder="Tutar" style="width:95px;" />
+                <select id="f_ret_currency" onkeydown="currencyShortcut(event, this)" style="width:76px;">
                   <option value="TL">TL</option>
                   <option value="£">£</option>
                   <option value="€">€</option>
@@ -1728,6 +1897,16 @@
     // =========================================================
     // 5. FORM EKLEME / DÜZENLEME
     // =========================================================
+    function currencyShortcut(e, el) {
+      const k = (e.key || '').toLowerCase();
+      if (k === 'e') { el.value = '€'; e.preventDefault(); }
+      else if (k === 'p') { el.value = '£'; e.preventDefault(); }
+      else if (k === 't') { el.value = 'TL'; e.preventDefault(); }
+      else if (k === 'd') { el.value = '$'; e.preventDefault(); }
+      else return;
+      if (el.id === 'f_currency' && typeof syncCurrencyLabel === 'function') syncCurrencyLabel();
+    }
+
     function toggleReturnCol() {
       const dir = document.getElementById('f_direction').value;
       const col = document.getElementById('returnCol');
@@ -1764,7 +1943,7 @@
       document.getElementById('formTitle').textContent = 'Yeni Rezervasyon';
       document.getElementById('f_agency').value = 'onthewaytravel';
       document.getElementById('f_payment_type').value = 'Nakit';
-      document.getElementById('f_direction').value = 'ROUND_TRIP';
+      document.getElementById('f_direction').value = 'ONE_WAY';
       document.getElementById('f_transfer_type').value = 'Private Transfer';
       document.getElementById('f_from').value = 'ANTALYA AIRPORT';
       document.getElementById('f_to').value = 'BELEK';
@@ -1772,7 +1951,7 @@
       document.getElementById('f_vehicle').value = 'VITO';
       document.getElementById('f_agency_ref').value = '';
       document.getElementById('f_currency').value = 'TL';
-      document.getElementById('f_sale_price').value = '0';
+      document.getElementById('f_sale_price').value = '';
       document.getElementById('f_phone').value = '';
       document.getElementById('f_email').value = '';
       document.getElementById('f_pax').value = '1';
@@ -1782,20 +1961,22 @@
       document.getElementById('f_first_name').value = '';
       document.getElementById('f_last_name').value = '';
       document.getElementById('f_date').value = today;
-      document.getElementById('f_time').value = '12:00';
+      document.getElementById('f_hour').value = '12';
+      document.getElementById('f_minute').value = '00';
       document.getElementById('f_flight').value = '';
       document.getElementById('f_baby_seat').value = '';
       document.getElementById('f_booster').value = '';
-      document.getElementById('f_amount').value = '0';
+      document.getElementById('f_amount').value = '';
       document.getElementById('f_pay_currency').value = 'TL';
       document.getElementById('f_driver_note').value = '';
       document.getElementById('f_notes').value = '';
       document.getElementById('f_ret_date').value = today;
-      document.getElementById('f_ret_time').value = '12:00';
+      document.getElementById('f_ret_hour').value = '12';
+      document.getElementById('f_ret_minute').value = '00';
       document.getElementById('f_ret_flight').value = '';
       document.getElementById('f_ret_baby_seat').value = '';
       document.getElementById('f_ret_booster').value = '';
-      document.getElementById('f_ret_amount').value = '0';
+      document.getElementById('f_ret_amount').value = '';
       document.getElementById('f_ret_currency').value = 'TL';
       document.getElementById('f_ret_driver_note').value = '';
       document.getElementById('f_ret_notes').value = 'DÖNÜŞ';
@@ -1810,14 +1991,24 @@
       document.getElementById('formTitle').textContent = `Rezervasyon Düzenle (RN: ${r.rn})`;
       document.getElementById('f_direction').value = 'ONE_WAY';
       document.getElementById('f_date').value = r.date || '';
-      document.getElementById('f_time').value = r.time || '12:00';
+      const [eh, em] = (r.time || '12:00').split(':');
+      document.getElementById('f_hour').value = (eh || '12').padStart(2, '0');
+      document.getElementById('f_minute').value = String(Math.round((parseInt(em || '0', 10) / 5)) * 5 % 60).padStart(2, '0');
       document.getElementById('f_flight').value = r.flight || '';
       const agSel = document.getElementById('f_agency');
       if ([...agSel.options].some(o => o.value === r.agency)) agSel.value = r.agency;
       document.getElementById('f_pax').value = String(r.adult !== undefined ? r.adult : (r.pax || 1));
       document.getElementById('f_child').value = String(r.child || 0);
-      document.getElementById('f_from').value = r.from || 'ANTALYA AIRPORT';
-      document.getElementById('f_to').value = r.to || '';
+      const fromSel = document.getElementById('f_from');
+      const toSel = document.getElementById('f_to');
+      if (r.from && ![...fromSel.options].some(o => o.value === r.from)) {
+        fromSel.add(new Option(r.from, r.from));
+      }
+      if (r.to && ![...toSel.options].some(o => o.value === r.to)) {
+        toSel.add(new Option(r.to, r.to));
+      }
+      fromSel.value = r.from || 'ANTALYA AIRPORT';
+      toSel.value = r.to || 'BELEK';
       document.getElementById('f_hotel').value = r.to || '';
       document.getElementById('f_vehicle').value = r.vehicle || 'VITO';
       const parts = (r.name || '').trim().split(/\s+/);
@@ -1835,7 +2026,7 @@
     function saveReservationForm() {
       const editId = document.getElementById('editId').value;
       const date = document.getElementById('f_date').value || getLocalIsoDate(0);
-      const time = document.getElementById('f_time').value || '12:00';
+      const time = `${document.getElementById('f_hour').value || '12'}:${document.getElementById('f_minute').value || '00'}`;
       const from = document.getElementById('f_from').value.trim();
       const hotel = document.getElementById('f_hotel').value.trim();
       const region = document.getElementById('f_to').value.trim();
@@ -1865,8 +2056,41 @@
             ...reservations[idx],
             date, time, from, to, name, phone, pax, adult, child, paxDisplay, vehicle, agency, flight, amount, currency, notes
           };
+
+          let createdReturn = false;
+          if (document.getElementById('f_direction').value === 'ROUND_TRIP') {
+            const retDate = document.getElementById('f_ret_date').value || date;
+            const retTime = `${document.getElementById('f_ret_hour').value || '12'}:${document.getElementById('f_ret_minute').value || '00'}`;
+            const retFlight = document.getElementById('f_ret_flight').value.trim().toUpperCase();
+            const retAmount = parseFloat(document.getElementById('f_ret_amount').value) || 0;
+            const retCurrency = document.getElementById('f_ret_currency').value || currency;
+            const retDriverNote = document.getElementById('f_ret_driver_note').value.trim();
+            const retOpNote = document.getElementById('f_ret_notes').value.trim() || 'DÖNÜŞ';
+            const retNotes = stripTQ([retDriverNote, retOpNote].filter(Boolean).join(' | '));
+
+            if (!isDuplicateRecord(retDate, retTime, name)) {
+              reservations.push({
+                id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
+                rn: getNextRN(),
+                status: 'HAZIR',
+                date: retDate,
+                time: retTime,
+                flight: retFlight,
+                agency,
+                from: to,
+                to: from || 'ANTALYA AIRPORT',
+                name, phone, pax, adult, child, paxDisplay, vehicle,
+                driver: '', hakedis: '',
+                amount: retAmount,
+                currency: retCurrency,
+                notes: retNotes
+              });
+              createdReturn = true;
+            }
+          }
+
           saveData();
-          showToast('Rezervasyon güncellendi.', 'success', true);
+          showToast(createdReturn ? 'Rezervasyon güncellendi ve dönüş kaydı oluşturuldu.' : 'Rezervasyon güncellendi.', 'success', true);
         }
       } else {
         reservations.push({
@@ -1879,7 +2103,7 @@
 
         if (document.getElementById('f_direction').value === 'ROUND_TRIP') {
           const retDate = document.getElementById('f_ret_date').value || date;
-          const retTime = document.getElementById('f_ret_time').value || '12:00';
+          const retTime = `${document.getElementById('f_ret_hour').value || '12'}:${document.getElementById('f_ret_minute').value || '00'}`;
           const retFlight = document.getElementById('f_ret_flight').value.trim().toUpperCase();
           const retAmount = parseFloat(document.getElementById('f_ret_amount').value) || 0;
           const retCurrency = document.getElementById('f_ret_currency').value || currency;
@@ -2517,6 +2741,7 @@
     renderTables();
     renderKasa();
     checkBackupReminder();
+    toggleReturnCol();
   </script>
 </body>
 </html>
