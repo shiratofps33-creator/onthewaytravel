@@ -1683,78 +1683,294 @@
 
       if (isFormatB) {
         let baseDate = '';
-        const footerDate = fullText.match(/Tarih:\s*[\|\s]*(\d{1,2}\.\d{1,2}\.\d{2,4})/i);
+        // Tarih satırı "Tarih: 14.11.2026" veya alt satırda olabilir
+        const footerDate = fullText.match(/Tarih:\s*[\|\n\r\s]*(\d{1,2}\.\d{1,2}\.\d{2,4})/i);
         if (footerDate) baseDate = parseTrDateToIso(footerDate[1]);
 
-        const lines = fullText.split('\n');
-        for (let i = 0; i < lines.length; i++) {
+        const lines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+        let i = 0;
+        while (i < lines.length) {
           const line = lines[i];
           const paxMatch = line.match(/\b(\d+)\+(\d+)\+(\d+)\b/);
-          if (!paxMatch) continue;
-
-          let combined = line;
-          if (lines[i + 1] && !lines[i + 1].match(/\b\d+\+\d+\+\d+\b/) && !lines[i + 1].toLowerCase().includes('tarih:')) {
-            combined += ' | ' + lines[i + 1];
+          if (!paxMatch) {
+            i++;
+            continue;
           }
 
+          // Yeni satır başlayana kadar (yeni PAX veya Tarih: veya footer) tüm satırları birleştir
+          let blockLines = [line];
+          let j = i + 1;
+          while (j < lines.length) {
+            const nextL = lines[j];
+            if (/\b\d+\+\d+\+\d+\b/.test(nextL)) break;
+            if (/^Tarih:/i.test(nextL)) break;
+            if (/^Saat:/i.test(nextL)) break;
+            if (/Lütfen listenizdeki/i.test(nextL)) break;
+            blockLines.push(nextL);
+            j++;
+          }
+          i = j;
+
+          // Tüm parçaları tek bir temiz sütun dizisine (cols) çevir
+          const combined = blockLines.join(' | ');
           const cols = combined.split('|').map(s => s.trim()).filter(Boolean);
           const pax = parseInt(paxMatch[1], 10) + parseInt(paxMatch[2], 10) + parseInt(paxMatch[3], 10);
 
+          // Telefon numarası
           const phoneMatch = combined.match(/(\+?\d{10,15})/);
           const phone = phoneMatch ? phoneMatch[1] : '';
 
-          const timeMatch = line.match(/\b([0-2]?\d:[0-5]\d)\b/);
+          // Saat
+          const timeMatch = combined.match(/\b([0-2]?\d:[0-5]\d)\b/);
           const time = timeMatch ? timeMatch[1].padStart(5, '0') : '00:00';
 
+          // Tutar & Döviz (REST sütunu, örn: 100,00 | EUR)
           let amount = 0;
           let currency = '€';
-          const moneyMatch = combined.match(/(\d+(?:[.,]\d{2}))\s*\|\s*(EUR|GBP|USD|TRY|TL|€|£|\$)/i);
+          const moneyMatch = combined.match(/(\d+(?:[.,]\d{2}))\s*[\|\s]+(EUR|GBP|USD|TRY|TL|€|£|\$)/i);
           if (moneyMatch) {
             amount = parseFloat(moneyMatch[1].replace(',', '.'));
             currency = normalizeCurrency(moneyMatch[2]);
           }
 
+          // Otel (genellikle PAX'tan hemen sonraki sütun)
           let hotel = cols[1] || 'OTEL';
           hotel = hotel.replace(/^\d+\s*/, '').trim();
 
+          // Müşteri adı
           let name = '';
           for (const c of cols) {
-            if (/[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/.test(c) &&
-                !c.includes('RETURN') &&
-                !c.includes(hotel) &&
-                !/^(EUR|GBP|USD|TL|TRY|STEVIE|PC\d+|LS\d+|EZY\d+|\d+)$/i.test(c) &&
-                !/\d+\+\d+\+\d+/.test(c) &&
-                !/\d{2}:\d{2}/.test(c)) {
-              const cleanedName = c.replace(/\+?\d{10,15}/g, '').trim();
-              if (cleanedName.split(/\s+/).length >= 2) {
-                name = cleanedName.toUpperCase();
-                break;
-              }
+            if (c === hotel) continue;
+            if (/\b\d+\+\d+\+\d+\b/.test(c)) continue;
+            if (/\b[0-2]?\d:[0-5]\d\b/.test(c)) continue;
+            if (/RETURN/i.test(c)) continue;
+            if (/^(EUR|GBP|USD|TL|TRY|STEVIE|PC\d+|LS\d+|EZY\d+|\d+([.,]\d+)?)$/i.test(c)) continue;
+            const cleanedName = c.replace(/\+?\d{10,15}/g, '').trim();
+            if (/[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/.test(cleanedName) && cleanedName.split(/\s+/).length >= 2) {
+              name = cleanedName.toUpperCase();
+              break;
             }
           }
 
+          // Rehber / Acente (EUR/GBP/USD/TL sütunundan sonraki harfli sütun)
           let agency = '';
-          const lastCol = cols[cols.length - 1] || '';
-          if (lastCol && lastCol.length >= 3 && !/^(GB|DE|UK|RU|TR|EUR|GBP|USD|TL)$/i.test(lastCol) && !lastCol.match(/\d/)) {
-            agency = lastCol.toUpperCase();
+          const curIdx = cols.findIndex(c => /^(EUR|GBP|USD|TRY|TL|€|£|\$)$/i.test(c));
+          if (curIdx !== -1 && cols[curIdx + 1]) {
+            const candidate = cols[curIdx + 1].trim();
+            if (candidate && !/^(GB|DE|UK|RU|TR)$/i.test(candidate) && !/^\d+$/.test(candidate)) {
+              agency = candidate.toUpperCase();
+            }
           }
 
+          // Uçuş kodu (RETURN öncesi)
           const flight = extractFlightCode(combined.split(/RETURN/i)[0]);
           const retInfo = parseReturnInfo(combined);
-          const notes = stripTQ(combined.match(/PC\d+.*|LS\d+.*|private.*/i)?.[0] || '');
+          const descCol = cols.find(c => /PC\d+|LS\d+|EZY\d+|RETURN/i.test(c)) || '';
+          const notes = stripTQ(descCol);
 
-          const rn = getNextRN();
+          const finalDate = baseDate || new Date().toISOString().slice(0, 10);
+          const finalName = name || 'MİSAFİR';
+
+          if (!isDuplicateRecord(finalDate, time, finalName)) {
+            reservations.push({
+              id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              rn: getNextRN(),
+              status: 'HAZIR',
+              date: finalDate,
+              time,
+              flight,
+              agency,
+              from: 'ANTALYA AIRPORT',
+              to: hotel,
+              name: finalName,
+              phone,
+              pax,
+              vehicle: 'VITO',
+              driver: '',
+              hakedis: '',
+              amount,
+              currency,
+              notes
+            });
+            addedCount++;
+          }
+
+          if (retInfo) {
+            const retDate = retInfo.date || finalDate;
+            if (!isDuplicateRecord(retDate, retInfo.time, finalName)) {
+              reservations.push({
+                id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
+                rn: getNextRN(),
+                status: 'HAZIR',
+                date: retDate,
+                time: retInfo.time,
+                flight: retInfo.flight,
+                agency,
+                from: hotel,
+                to: 'ANTALYA AIRPORT',
+                name: finalName,
+                phone,
+                pax,
+                vehicle: 'VITO',
+                driver: '',
+                hakedis: '',
+                amount: 0,
+                currency,
+                notes: 'DÖNÜŞ'
+              });
+              addedCount++;
+            }
+          }
+        }
+        return addedCount;
+      }
+
+      // Format A: Zamirtransfer (örn: "14 Ara 26 | 2 | Adalya Elite Lara | 0 | 16:45 | TQ-... | Turan Aybatan | +44... | LS895 ... | 25£ | Server Korkut | GB")
+      const lines = fullText.split('\n').map(l => l.trim()).filter(Boolean);
+      const DATE_RE = /(\d{1,2})\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)[a-zçğıöşü]*\s+(\d{2,4})/i;
+
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        // Üst başlık / özet satırlarını atla ("14 Aralık 2026 00:00 1 rezervasyon, 2 kişi")
+        if (/rezervasyon.*kişi/i.test(line) || /Tur Tarihi/i.test(line) || /Liste için tara/i.test(line)) {
+          i++;
+          continue;
+        }
+
+        const dateMatch = line.match(DATE_RE);
+        if (!dateMatch) {
+          i++;
+          continue;
+        }
+
+        // Bir sonraki tarih satırına kadar olan satırları (ör. "Private transfer") birleştir
+        let blockLines = [line];
+        let j = i + 1;
+        while (j < lines.length) {
+          const nextL = lines[j];
+          if (DATE_RE.test(nextL) && !/rezervasyon.*kişi/i.test(nextL)) break;
+          if (/^\d+$/.test(nextL)) break; // Sayfa numarası
+          blockLines.push(nextL);
+          j++;
+        }
+        i = j;
+
+        const combined = blockLines.join(' | ');
+        const isoDate = parseTrDateToIso(dateMatch[0]);
+        const cols = combined.split('|').map(s => s.trim()).filter(Boolean);
+
+        // Saat (00:00 hariç ilk saat)
+        const times = [...combined.matchAll(/\b([0-2]?\d:[0-5]\d)\b/g)].map(m => m[1]);
+        const realTime = times.find(t => t !== '00:00') || times[0] || '00:00';
+
+        // Telefon
+        const phoneMatch = combined.match(/(\+?\d{10,15})/);
+        const phone = phoneMatch ? phoneMatch[1] : '';
+
+        // Tutar & Döviz (ör: "25£", "25 £", "100,00 EUR")
+        let amount = 0;
+        let currency = '£';
+        const restMatch = combined.match(/(\d+(?:[.,]\d+)?)\s*(£|€|\$|GBP|EUR|USD|TL)/i);
+        if (restMatch) {
+          amount = parseFloat(restMatch[1].replace(',', '.'));
+          currency = normalizeCurrency(restMatch[2]);
+        }
+
+        // PAX (tarih sütunundan sonraki ilk küçük sayı)
+        let pax = 1;
+        const dateIdx = cols.findIndex(c => DATE_RE.test(c));
+        if (dateIdx !== -1 && cols[dateIdx + 1] && /^\d{1,2}$/.test(cols[dateIdx + 1])) {
+          pax = parseInt(cols[dateIdx + 1], 10);
+        } else {
+          const afterDate = combined.slice(combined.indexOf(dateMatch[0]) + dateMatch[0].length);
+          const paxM = afterDate.match(/[\|\s]+(\d{1,2})[\|\s]+/);
+          if (paxM) pax = parseInt(paxM[1], 10);
+        }
+
+        // Otel Adı (PAX'tan hemen sonraki sütun)
+        let hotel = '';
+        if (dateIdx !== -1 && cols[dateIdx + 2]) {
+          hotel = cols[dateIdx + 2].replace(/^\d+\s+/, '').trim();
+        }
+        if (!hotel) {
+          for (const c of cols) {
+            const cleanC = c.replace(DATE_RE, '').replace(/^\d+\s+/, '').trim();
+            if (cleanC.length >= 4 &&
+                !/\bTQ-/i.test(cleanC) &&
+                !/\b\d{2}:\d{2}\b/.test(cleanC) &&
+                !/\+?\d{10,15}/.test(cleanC) &&
+                !/(£|€|\$|one way|return|private|transfer)/i.test(cleanC) &&
+                !/^(GB|UK|DE|TR|RU|0|\d+)$/i.test(cleanC)) {
+              hotel = cleanC;
+              break;
+            }
+          }
+        }
+        if (!hotel) hotel = 'OTEL';
+
+        // Müşteri Adı & Satıcı/Acente
+        let name = '';
+        let agency = '';
+        const tqIdx = cols.findIndex(c => /\bTQ-/i.test(c));
+        const curIdx = cols.findIndex(c => /(\d+(?:[.,]\d+)?)\s*(£|€|\$|GBP|EUR|USD|TL)/i.test(c));
+
+        if (tqIdx !== -1 && cols[tqIdx + 1]) {
+          name = cols[tqIdx + 1].replace(/\+?\d{10,15}/g, '').trim().toUpperCase();
+        }
+        if (curIdx !== -1 && cols[curIdx + 1]) {
+          const cand = cols[curIdx + 1].trim();
+          if (cand && !/^(GB|UK|DE|TR|RU)$/i.test(cand) && !/^\d+$/.test(cand)) {
+            agency = cand.toUpperCase();
+          }
+        }
+
+        if (!name || !agency) {
+          const nameCandidates = cols.filter(c =>
+            c !== hotel &&
+            !DATE_RE.test(c) &&
+            !/\bTQ-/i.test(c) &&
+            !/(one way|return|private|transfer|£|€|\$|\d{2}:\d{2})/i.test(c) &&
+            !/\+?\d{10,15}/.test(c) &&
+            !/^(GB|UK|DE|TR|RU|\d+)$/i.test(c)
+          );
+          if (!name && nameCandidates.length > 0) {
+            name = nameCandidates[0].replace(/^\d+\s*/, '').trim().toUpperCase();
+          }
+          if (!agency && nameCandidates.length >= 2) {
+            agency = nameCandidates[nameCandidates.length - 1].toUpperCase();
+          }
+        }
+
+        // Uçuş kodu (RETURN öncesi)
+        const flight = extractFlightCode(combined.split(/RETURN/i)[0]);
+        const retInfo = parseReturnInfo(combined);
+
+        // Açıklama / Notlar
+        const notes = stripTQ(
+          (combined.match(/(?:[A-Z]{2,3}\d{3,4}|one way|Mercedes|private|van).*/i)?.[0] || '')
+            .replace(/(\d+(?:[.,]\d+)?)\s*(£|€|\$|GBP|EUR|USD|TL)/gi, '')
+            .replace(/\|?\s*(GB|UK|DE|TR|RU)\s*$/i, '')
+            .replace(agency ? new RegExp('\\|?\\s*' + agency.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'i') : /$^/, '')
+            .replace(/\|/g, ' ')
+            .trim()
+        );
+
+        const finalDate = isoDate || new Date().toISOString().slice(0, 10);
+        const finalName = name || 'MİSAFİR';
+
+        if (!isDuplicateRecord(finalDate, realTime, finalName)) {
           reservations.push({
             id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            rn,
+            rn: getNextRN(),
             status: 'HAZIR',
-            date: baseDate || new Date().toISOString().slice(0, 10),
-            time,
+            date: finalDate,
+            time: realTime,
             flight,
             agency,
             from: 'ANTALYA AIRPORT',
             to: hotel,
-            name: name || 'MİSAFİR',
+            name: finalName,
             phone,
             pax,
             vehicle: 'VITO',
@@ -1765,19 +1981,22 @@
             notes
           });
           addedCount++;
+        }
 
-          if (retInfo) {
+        if (retInfo) {
+          const retDate = retInfo.date || finalDate;
+          if (!isDuplicateRecord(retDate, retInfo.time, finalName)) {
             reservations.push({
               id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
               rn: getNextRN(),
               status: 'HAZIR',
-              date: retInfo.date || baseDate,
+              date: retDate,
               time: retInfo.time,
               flight: retInfo.flight,
               agency,
               from: hotel,
               to: 'ANTALYA AIRPORT',
-              name: name || 'MİSAFİR',
+              name: finalName,
               phone,
               pax,
               vehicle: 'VITO',
@@ -1790,136 +2009,9 @@
             addedCount++;
           }
         }
-        return addedCount;
       }
 
-      const lines = fullText.split('\n');
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        const dateMatch = line.match(/(\d{1,2})\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)\s+(\d{2,4})/i);
-        if (!dateMatch) continue;
-        if (line.includes('rezervasyon') && line.includes('kişi')) continue;
-
-        let combined = line;
-        if (lines[i + 1] && !lines[i + 1].match(/\d{1,2}\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)\s+\d{2,4}/i) && lines[i + 1].trim().length > 2) {
-          combined += ' | ' + lines[i + 1];
-        }
-
-        const isoDate = parseTrDateToIso(dateMatch[0]);
-        const cols = combined.split('|').map(s => s.trim()).filter(Boolean);
-
-        const times = [...combined.matchAll(/\b([0-2]?\d:[0-5]\d)\b/g)].map(m => m[1]);
-        const realTime = times.find(t => t !== '00:00') || times[0] || '00:00';
-
-        const phoneMatch = combined.match(/(\+?\d{10,15})/);
-        const phone = phoneMatch ? phoneMatch[1] : '';
-
-        let amount = 0;
-        let currency = '£';
-        const restMatch = combined.match(/(\d+(?:[.,]\d+)?)\s*(£|€|\$|GBP|EUR|USD|TL)/i);
-        if (restMatch) {
-          amount = parseFloat(restMatch[1].replace(',', '.'));
-          currency = normalizeCurrency(restMatch[2]);
-        }
-
-        let pax = 1;
-        const afterDate = combined.slice(combined.indexOf(dateMatch[0]) + dateMatch[0].length);
-        const paxM = afterDate.match(/[\|\s]+(\d{1,2})[\|\s]+/);
-        if (paxM) pax = parseInt(paxM[1], 10);
-
-        let hotel = '';
-        for (const c of cols) {
-          const cleanC = c
-            .replace(/\d{1,2}\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)\s+\d{2,4}/gi, '')
-            .replace(/^\d+\s+/, '')
-            .trim();
-          if (cleanC.length >= 4 &&
-              !/\bTQ-/i.test(cleanC) &&
-              !/\b\d{2}:\d{2}\b/.test(cleanC) &&
-              !/\+?\d{10,15}/.test(cleanC) &&
-              !/(£|€|\$|one way|return|private|transfer)/i.test(cleanC) &&
-              !/^(GB|UK|DE|TR|RU|0|\d+)$/i.test(cleanC)) {
-            hotel = cleanC;
-            break;
-          }
-        }
-        if (!hotel) hotel = 'OTEL';
-
-        let name = '';
-        const nameCandidates = cols.filter(c =>
-          c !== hotel &&
-          !/\bTQ-/i.test(c) &&
-          !/(one way|return|private|transfer|£|€|\$|\d{2}:\d{2})/i.test(c) &&
-          !/\+?\d{10,15}/.test(c) &&
-          !/^(GB|UK|DE|TR|RU|\d+)$/i.test(c)
-        );
-        if (nameCandidates.length > 0) {
-          name = nameCandidates[0].replace(/^\d+\s*/, '').trim().toUpperCase();
-        }
-
-        let agency = '';
-        if (nameCandidates.length >= 2) {
-          agency = nameCandidates[nameCandidates.length - 1].toUpperCase();
-        }
-
-        const flight = extractFlightCode(combined.split(/RETURN/i)[0]);
-        const retInfo = parseReturnInfo(combined);
-        const notes = stripTQ(
-          (combined.match(/(?:one way|Mercedes|private|van).*/i)?.[0] || '')
-            .replace(/(\d+(?:[.,]\d+)?)\s*(£|€|\$)/g, '')
-            .replace(/\b(GB|UK|DE|TR|RU)\b/g, '')
-            .trim()
-        );
-
-        const rn = getNextRN();
-        reservations.push({
-          id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          rn,
-          status: 'HAZIR',
-          date: isoDate || new Date().toISOString().slice(0, 10),
-          time: realTime,
-          flight,
-          agency,
-          from: 'ANTALYA AIRPORT',
-          to: hotel,
-          name: name || 'MİSAFİR',
-          phone,
-          pax,
-          vehicle: 'VITO',
-          driver: '',
-          hakedis: '',
-          amount,
-          currency,
-          notes
-        });
-        addedCount++;
-
-        if (retInfo) {
-          reservations.push({
-            id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
-            rn: getNextRN(),
-            status: 'HAZIR',
-            date: retInfo.date || isoDate,
-            time: retInfo.time,
-            flight: retInfo.flight,
-            agency,
-            from: hotel,
-            to: 'ANTALYA AIRPORT',
-            name: name || 'MİSAFİR',
-            phone,
-            pax,
-            vehicle: 'VITO',
-            driver: '',
-            hakedis: '',
-            amount: 0,
-            currency,
-            notes: 'DÖNÜŞ'
-          });
-          addedCount++;
-        }
-      }
-
-      return addedCount;
+            return addedCount;
     }
 
     // Başlangıç
