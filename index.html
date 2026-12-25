@@ -1596,6 +1596,7 @@
             fullText += pageLines.join('\n') + '\n';
           }
 
+          console.log('PDF Ham Metin (' + file.name + '):\n', fullText);
           const added = parseZamirPdfText(fullText);
           totalAdded += added;
         } catch (err) {
@@ -1608,7 +1609,7 @@
         saveData();
         showToast(`✅ PDF başarıyla okundu! ${totalAdded} satır tabloya eklendi.`, 'success');
       } else {
-        showToast('PDF içinde uygun rezervasyon satırı bulunamadı.', 'error');
+        showToast('PDF içinde yeni rezervasyon satırı bulunamadı (zaten ekli olabilir).', 'error');
       }
 
       e.target.value = '';
@@ -1679,7 +1680,7 @@
       let addedCount = 0;
       const upper = fullText.toUpperCase();
 
-      const isFormatB = upper.includes('TUR: ZAMIRTRANSFER') || upper.includes('BİLET NO') || upper.includes('BILET NO') || /\b\d+\+\d+\+\d+\b/.test(fullText);
+      const isFormatB = !upper.includes('TUR TARİHİ') && !upper.includes('TUR TARIHI') && !/\bTQ-[A-Z0-9-]+\b/i.test(fullText) && (upper.includes('BİLET NO') || upper.includes('BILET NO') || /\b\d+\+\d+\+\d+\b/.test(fullText));
 
       if (isFormatB) {
         let baseDate = '';
