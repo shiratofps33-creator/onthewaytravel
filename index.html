@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>onthewaytransfer</title>
+  <title>onthewaytravel agency</title>
   <!-- PDF.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -668,6 +668,20 @@
       width: 100%;
       min-height: 62px;
       resize: vertical;
+      background: #0c0c0f;
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .nr-subrow textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .nr-subrow textarea::placeholder {
+      color: #71717a;
     }
     .nr-save-btn {
       background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
@@ -709,7 +723,7 @@
   <header class="topbar">
     <div class="brand">
       <span>🚐</span>
-      <span>onthewaytransfer</span>
+      <span>VIP TRANSFER SİSTEMİ</span>
     </div>
 
     <nav class="nav-tabs">
@@ -848,10 +862,8 @@
             <label class="nr-label">Acente / Ödeme <span class="req">*</span></label>
             <div class="nr-controls">
               <select id="f_agency" style="min-width:220px;">
-                <option value="BLACK CAB LUXURY TRAVEL">BLACK CAB LUXURY TRAVEL</option>
-                <option value="SERVER KORKUT">SERVER KORKUT</option>
-                <option value="STEVIE">STEVIE</option>
-                <option value="DİĞER">DİĞER</option>
+                <option value="onthewaytravel">onthewaytravel</option>
+                <option value="Server Korkut">Server Korkut</option>
               </select>
               <select id="f_payment_type" style="min-width:170px;">
                 <option value="Nakit">Nakit</option>
@@ -960,7 +972,6 @@
                 <option value="Bayan">Bayan</option>
                 <option value="Çocuk">Çocuk</option>
               </select>
-              <input type="text" id="f_passport" placeholder="Pasaport / ID" style="width:115px;" />
               <input type="text" id="f_first_name" placeholder="AD" style="min-width:120px;" />
               <input type="text" id="f_last_name" placeholder="SOYAD" style="min-width:120px;" />
             </div>
@@ -1558,7 +1569,14 @@
     function toggleReturnCol() {
       const dir = document.getElementById('f_direction').value;
       const col = document.getElementById('returnCol');
-      if (col) col.style.opacity = dir === 'ROUND_TRIP' ? '1' : '0.45';
+      const split = document.querySelector('.nr-split');
+      if (dir === 'ROUND_TRIP') {
+        if (col) col.style.display = 'block';
+        if (split) split.style.gridTemplateColumns = '1fr 1fr';
+      } else {
+        if (col) col.style.display = 'none';
+        if (split) split.style.gridTemplateColumns = '1fr';
+      }
     }
 
     function syncCurrencyLabel() {
@@ -1582,7 +1600,7 @@
       const today = getLocalIsoDate(0);
       document.getElementById('editId').value = '';
       document.getElementById('formTitle').textContent = 'Yeni Rezervasyon';
-      document.getElementById('f_agency').value = 'BLACK CAB LUXURY TRAVEL';
+      document.getElementById('f_agency').value = 'onthewaytravel';
       document.getElementById('f_payment_type').value = 'Nakit';
       document.getElementById('f_direction').value = 'ROUND_TRIP';
       document.getElementById('f_transfer_type').value = 'Private Transfer';
@@ -1599,7 +1617,6 @@
       document.getElementById('f_child').value = '0';
       document.getElementById('f_country').value = 'TR';
       document.getElementById('f_title').value = 'Bay';
-      document.getElementById('f_passport').value = '';
       document.getElementById('f_first_name').value = '';
       document.getElementById('f_last_name').value = '';
       document.getElementById('f_date').value = today;
