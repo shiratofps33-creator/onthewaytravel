@@ -5,20 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIP Transfer Yönetim Sistemi</title>
   <!-- PDF.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --bg-card: #1e293b;
-      --bg-input: #0b1220;
-      --border: #334155;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
+      --bg: #09090b;           /* Derin modern antrasit/siyah */
+      --bg-topbar: #050507;    /* Üst bar koyu karbon */
+      --bg-card: #141417;      /* Kart ve tablo yüzeyi */
+      --bg-input: #0c0c0f;     /* Input ve seçim alanları */
+      --border: #27272a;       /* İnce modern kenarlık */
+      --text: #f4f4f5;         /* Keskin beyaz-gri metin */
+      --text-muted: #a1a1aa;   /* İkincil metin */
+      --accent: #38bdf8;       /* Vurgu mavisi */
       --accent-hover: #0ea5e9;
       --green: #22c55e;
       --yellow: #facc15;
@@ -34,7 +35,7 @@
     }
 
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #181820 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
       font-size: 13px;
@@ -44,7 +45,9 @@
 
     /* Üst Menü */
     .topbar {
-      background: #020617;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
@@ -80,7 +83,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       padding: 8px 13px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -89,15 +92,15 @@
       transition: all 0.15s;
     }
 
-    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn:hover { border-color: #52525b; background: #1e1e23; }
     .tab-btn.active {
       background: var(--accent);
-      color: #020617;
+      color: #09090b;
       border-color: var(--accent);
     }
 
     .tab-badge {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       padding: 1px 6px;
       border-radius: 10px;
       margin-left: 4px;
@@ -116,7 +119,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 12px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -126,9 +129,9 @@
       min-height: 36px;
       transition: all 0.15s;
     }
-    .btn:hover { border-color: var(--accent); background: #26354d; }
-    .btn-primary { background: var(--accent); color: #020617; border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); color: #020617; }
+    .btn:hover { border-color: #52525b; background: #202026; }
+    .btn-primary { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); color: #09090b; }
     .btn-pdf { background: #dc2626; color: #fff; border-color: #ef4444; }
     .btn-pdf:hover { background: #b91c1c; }
     .btn-green { background: #15803d; color: #fff; border-color: #22c55e; }
@@ -143,13 +146,14 @@
     .smart-bar {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 10px 12px;
       margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
     .smart-bar input {
@@ -158,7 +162,7 @@
       background: var(--bg-input);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 8px 12px;
       font-size: 13px;
       min-height: 38px;
@@ -181,7 +185,7 @@
       background: var(--bg-card);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 7px 10px;
       font-size: 12px;
       min-height: 36px;
@@ -192,12 +196,12 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #020617;
+      background: #141417;
       color: var(--text);
       border: 1px solid var(--accent);
       padding: 12px 18px;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border-radius: 9px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       z-index: 9999;
       display: none;
       font-weight: 600;
@@ -216,9 +220,10 @@
     .table-wrap {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     table {
@@ -228,14 +233,14 @@
     }
 
     thead th {
-      background: #020617;
+      background: #0c0c0f;
       color: var(--text-muted);
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      padding: 9px 7px;
+      padding: 10px 7px;
       border-bottom: 1px solid var(--border);
-      border-right: 1px solid #1e293b;
+      border-right: 1px solid #1f1f23;
       text-align: left;
       white-space: nowrap;
       position: sticky;
@@ -244,33 +249,33 @@
 
     tbody td {
       padding: 7px 6px;
-      border-bottom: 1px solid #26354d;
-      border-right: 1px solid #26354d;
+      border-bottom: 1px solid #222227;
+      border-right: 1px solid #222227;
       white-space: nowrap;
       vertical-align: middle;
       font-size: 12px;
     }
 
-    tbody tr:hover { filter: brightness(1.06); }
+    tbody tr:hover { filter: brightness(1.08); }
 
     /* Durum Satır Renkleri */
     tr.status-HAZIR {
-      background: #1e293b;
-      color: #f1f5f9;
+      background: #141417;
+      color: #f4f4f5;
     }
 
     tr.status-BİTTİ {
       background: #facc15 !important;
-      color: #020617 !important;
+      color: #09090b !important;
     }
     tr.status-BİTTİ td {
       border-color: #eab308 !important;
-      color: #020617 !important;
+      color: #09090b !important;
     }
     tr.status-BİTTİ .rn-link,
     tr.status-BİTTİ .time-cell,
     tr.status-BİTTİ .name-cell {
-      color: #020617 !important;
+      color: #09090b !important;
     }
 
     tr.status-NOSHOW {
@@ -292,9 +297,9 @@
     .name-cell { color: #38bdf8; font-weight: 700; }
 
     .cell-select, .cell-input {
-      background: rgba(2, 6, 23, 0.7);
-      color: #f1f5f9;
-      border: 1px solid #475569;
+      background: rgba(9, 9, 11, 0.85);
+      color: #f4f4f5;
+      border: 1px solid #3f3f46;
       border-radius: 5px;
       padding: 4px 6px;
       font-size: 12px;
@@ -302,8 +307,8 @@
     }
     tr.status-BİTTİ .cell-select,
     tr.status-BİTTİ .cell-input {
-      background: rgba(255, 255, 255, 0.85);
-      color: #020617;
+      background: rgba(255, 255, 255, 0.88);
+      color: #09090b;
       border-color: #ca8a04;
     }
     tr.status-NOSHOW .cell-select,
@@ -318,1282 +323,4 @@
       color: #fff;
       border: none;
       border-radius: 5px;
-      padding: 4px 8px;
-      cursor: pointer;
-      font-size: 13px;
-      min-width: 30px;
-      min-height: 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .wa-btn:hover { background: #15803d; }
-
-    .icon-btn {
-      background: rgba(15, 23, 42, 0.6);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 4px 7px;
-      cursor: pointer;
-      font-size: 12px;
-      min-height: 30px;
-    }
-    .icon-btn:hover { border-color: var(--accent); }
-    tr.status-BİTTİ .icon-btn { background: rgba(0,0,0,0.12); color: #020617; border-color: #ca8a04; }
-
-    /* Form Kartı */
-    .form-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .form-group.full { grid-column: 1 / -1; }
-
-    .form-group label {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
-    .form-group input, .form-group select, .form-group textarea {
-      background: var(--bg-input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 9px 10px;
-      font-size: 13px;
-      min-height: 40px;
-    }
-
-    .return-box {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px dashed var(--accent);
-      border-radius: 8px;
-      padding: 12px;
-      margin: 12px 0;
-      display: none;
-    }
-    .return-box.show { display: block; }
-    .return-box h4 { color: var(--accent); margin-bottom: 10px; font-size: 13px; }
-
-    /* Kasa Kartları */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-    }
-    .stat-card .label { color: var(--text-muted); font-size: 11px; text-transform: uppercase; margin-bottom: 4px; }
-    .stat-card .val { font-size: 20px; font-weight: 700; color: var(--accent); }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    /* Sekme Görünürlüğü */
-    .view { display: none; }
-    .view.active { display: block; }
-
-    /* Mobil Uyum */
-    @media (max-width: 768px) {
-      .topbar { padding: 8px 10px; }
-      .nav-tabs { width: 100%; }
-      .actions-bar { width: 100%; justify-content: space-between; }
-      .actions-bar .btn { flex: 1; justify-content: center; min-height: 40px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .smart-bar { flex-direction: column; align-items: stretch; }
-      .smart-bar .btn { width: 100%; justify-content: center; min-height: 40px; }
-      .filter-row > * { flex: 1 1 140px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Üst Menü -->
-  <header class="topbar">
-    <div class="brand">
-      <span>🚐</span>
-      <span>VIP TRANSFER SİSTEMİ</span>
-    </div>
-
-    <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('rez')">
-        REZERVASYONLAR <span class="tab-badge" id="badge-active">0</span>
-      </button>
-      <button class="tab-btn" onclick="switchTab('kapanan')">
-        KAPANAN İŞLER <span class="tab-badge" id="badge-closed">0</span>
-      </button>
-      <button class="tab-btn" onclick="switchTab('yeni')">
-        + YENİ REZERVASYON
-      </button>
-      <button class="tab-btn" onclick="switchTab('kasa')">
-        KASA & ÖZET
-      </button>
-    </nav>
-
-    <div class="actions-bar">
-      <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple style="display:none" />
-      <button class="btn btn-pdf" onclick="triggerPdfUpload()">📄 PDF YÜKLE</button>
-      <button class="btn" onclick="exportJSON()">💾 YEDEK AL</button>
-      <input type="file" id="jsonInput" accept=".json,application/json" style="display:none" />
-      <button class="btn" onclick="document.getElementById('jsonInput').click()">📂 YEDEK YÜKLE</button>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- 1. REZERVASYONLAR SEKMESİ -->
-    <section id="view-rez" class="view active">
-      <div class="smart-bar">
-        <input type="text" id="smartInput" placeholder="Akıllı Komut: Örn. '26401 dönüşe 60 pound ekle' | 'Karen kaptan hakediş 1500 TL' | 'Karen bitti' | 'Karen noshow'" />
-        <button class="btn btn-primary" onclick="runSmartCommand()">⚡ KOMUTU UYGULA</button>
-      </div>
-
-      <div class="filter-row">
-        <input type="text" id="searchInput" placeholder="İsim, RN, otel, uçuş ara..." oninput="renderTables()" />
-        <input type="date" id="dateFilter" onchange="renderTables()" />
-        <select id="statusFilter" onchange="renderTables()">
-          <option value="ALL">Durum: Tümü (Aktif)</option>
-          <option value="HAZIR">HAZIR</option>
-          <option value="NOSHOW">NOSHOW</option>
-        </select>
-        <button class="btn" onclick="clearFilters()">Filtreleri Temizle</button>
-        <button class="btn" onclick="clearAllData()" style="margin-left:auto; color:#fca5a5; border-color:#7f1d1d;">🗑 Tümünü Sil</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>RN</th>
-              <th>WA</th>
-              <th>Renk</th>
-              <th>Tarih</th>
-              <th>Saat</th>
-              <th>Uçak/Oda</th>
-              <th>Acente</th>
-              <th>Nereden</th>
-              <th>Nereye</th>
-              <th>İsim</th>
-              <th>Kişi</th>
-              <th>Araç</th>
-              <th>Kaptan</th>
-              <th>Kaptan Hakediş</th>
-              <th>TUTAR</th>
-              <th>Notlar</th>
-              <th>İşlem</th>
-            </tr>
-          </thead>
-          <tbody id="activeTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 2. KAPANAN İŞLER SEKMESİ -->
-    <section id="view-kapanan" class="view">
-      <div style="margin-bottom:10px; color:var(--yellow); font-weight:600;">
-        ⭐ Durumu <strong>BİTTİ</strong> olarak işaretlenen işler komple sarı satır olarak burada listelenir. Durumu değiştirerek ana ekrana geri alabilirsin.
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>RN</th>
-              <th>WA</th>
-              <th>Renk</th>
-              <th>Tarih</th>
-              <th>Saat</th>
-              <th>Uçak/Oda</th>
-              <th>Acente</th>
-              <th>Nereden</th>
-              <th>Nereye</th>
-              <th>İsim</th>
-              <th>Kişi</th>
-              <th>Araç</th>
-              <th>Kaptan</th>
-              <th>Kaptan Hakediş</th>
-              <th>TUTAR</th>
-              <th>Notlar</th>
-              <th>İşlem</th>
-            </tr>
-          </thead>
-          <tbody id="closedTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 3. YENİ REZERVASYON FORMU -->
-    <section id="view-yeni" class="view">
-      <div class="form-card">
-        <h3 style="margin-bottom:14px; color:var(--accent);" id="formTitle">Yeni Rezervasyon Ekle</h3>
-        <input type="hidden" id="editId" value="" />
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Transfer Yönü</label>
-            <select id="f_direction" onchange="toggleReturnBox()">
-              <option value="ONE_WAY">Tek Yön Transfer</option>
-              <option value="ROUND_TRIP">Gidiş - Dönüş Transfer</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Tarih</label>
-            <input type="date" id="f_date" required />
-          </div>
-          <div class="form-group">
-            <label>Saat (Pick-up)</label>
-            <input type="time" id="f_time" required />
-          </div>
-
-          <div class="form-group">
-            <label>Uçak / Oda No</label>
-            <input type="text" id="f_flight" placeholder="Örn: LS1701" />
-          </div>
-          <div class="form-group">
-            <label>Acente / Rehber</label>
-            <input type="text" id="f_agency" placeholder="Örn: SERVER KORKUT" />
-          </div>
-          <div class="form-group">
-            <label>Kişi Sayısı (PAX)</label>
-            <input type="number" id="f_pax" min="1" value="1" />
-          </div>
-
-          <div class="form-group">
-            <label>Nereden</label>
-            <input type="text" id="f_from" value="ANTALYA AIRPORT" />
-          </div>
-          <div class="form-group">
-            <label>Nereye</label>
-            <input type="text" id="f_to" placeholder="Otel veya havalimanı" />
-          </div>
-          <div class="form-group">
-            <label>Araç Tipi</label>
-            <select id="f_vehicle">
-              <option value="VITO">VITO</option>
-              <option value="SPRINTER">SPRINTER</option>
-              <option value="SEDAN">SEDAN</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Yolcu Adı</label>
-            <input type="text" id="f_name" placeholder="Ad Soyad" />
-          </div>
-          <div class="form-group">
-            <label>Telefon</label>
-            <input type="text" id="f_phone" placeholder="+44..." />
-          </div>
-          <div class="form-group">
-            <label>Tutar & Döviz</label>
-            <div style="display:flex; gap:6px;">
-              <input type="number" step="0.01" id="f_amount" value="0" style="flex:1;" />
-              <select id="f_currency" style="width:76px;">
-                <option value="£">£ (GBP)</option>
-                <option value="€">€ (EUR)</option>
-                <option value="$">$ (USD)</option>
-                <option value="TL">TL</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Kaptan</label>
-            <select id="f_driver">
-              <option value="">-----</option>
-              <option value="JOKER">JOKER</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Kaptan Hakediş</label>
-            <input type="text" id="f_hakedis" placeholder="Örn: 1500 TL" />
-          </div>
-          <div class="form-group">
-            <label>Durum</label>
-            <select id="f_status">
-              <option value="HAZIR">HAZIR</option>
-              <option value="BİTTİ">BİTTİ</option>
-              <option value="NOSHOW">NOSHOW</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label>Notlar</label>
-            <input type="text" id="f_notes" placeholder="Özel notlar..." />
-          </div>
-        </div>
-
-        <!-- Gidiş-Dönüş Kutusu -->
-        <div id="returnBox" class="return-box">
-          <h4>🔁 Dönüş Bilgisi (Otomatik 2. Satır Oluşturulur)</h4>
-          <div class="form-grid" style="margin-bottom:0;">
-            <div class="form-group">
-              <label>Dönüş Tarihi</label>
-              <input type="date" id="f_ret_date" />
-            </div>
-            <div class="form-group">
-              <label>Dönüş Saati</label>
-              <input type="time" id="f_ret_time" />
-            </div>
-            <div class="form-group">
-              <label>Dönüş Uçuş No</label>
-              <input type="text" id="f_ret_flight" placeholder="Örn: EZY2146" />
-            </div>
-            <div class="form-group">
-              <label>Dönüş Tutarı</label>
-              <input type="number" step="0.01" id="f_ret_amount" value="0" />
-            </div>
-            <div class="form-group" style="grid-column: span 2;">
-              <label>Dönüş Notu</label>
-              <input type="text" id="f_ret_notes" value="DÖNÜŞ" />
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:16px;">
-          <button class="btn btn-green" onclick="saveReservationForm()">💾 KAYDET</button>
-          <button class="btn" onclick="resetForm(); switchTab('rez');">İPTAL</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. KASA & ÖZET -->
-    <section id="view-kasa" class="view">
-      <div class="stats-grid" id="kasaStats"></div>
-      <div class="form-card" style="max-width:100%;">
-        <h3 style="margin-bottom:10px; color:var(--accent);">Döviz Bazlı Toplam Tahsilat</h3>
-        <div id="kasaBreakdown" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:10px;"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <div id="toast" class="toast"></div>
-
-  <script>
-    // =========================================================
-    // 1. VERİTABANI (localStorage)
-    // =========================================================
-    const STORAGE_KEY = 'vip_transfer_data_v6';
-    let reservations = [];
-
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        reservations = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(reservations)) reservations = [];
-      } catch (e) {
-        reservations = [];
-      }
-    }
-
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(reservations));
-      renderTables();
-      renderKasa();
-    }
-
-    function getNextRN() {
-      let maxRn = 26400;
-      reservations.forEach(r => {
-        const n = parseInt(r.rn, 10);
-        if (!isNaN(n) && n > maxRn) maxRn = n;
-      });
-      return String(maxRn + 1);
-    }
-
-    function showToast(msg, type = 'info') {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = 'toast show ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
-    }
-
-    // =========================================================
-    // 2. SEKME & FORMAT YARDIMCILARI
-    // =========================================================
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-
-      const map = { rez: 0, kapanan: 1, yeni: 2, kasa: 3 };
-      const btns = document.querySelectorAll('.tab-btn');
-      if (btns[map[tab]]) btns[map[tab]].classList.add('active');
-      document.getElementById('view-' + tab).classList.add('active');
-    }
-
-    function toggleReturnBox() {
-      const dir = document.getElementById('f_direction').value;
-      document.getElementById('returnBox').classList.toggle('show', dir === 'ROUND_TRIP');
-    }
-
-    function formatMoney(amount, currency) {
-      const num = Number(amount || 0);
-      const formatted = num.toFixed(2).replace('.', ',');
-      return `${formatted} ${currency || '£'}`;
-    }
-
-    function formatDateShort(isoDate) {
-      if (!isoDate) return '';
-      const p = isoDate.split('-');
-      if (p.length === 3) return `${p[2]}.${p[1]}`;
-      return isoDate;
-    }
-
-    function formatDateFull(isoDate) {
-      if (!isoDate) return '';
-      const p = isoDate.split('-');
-      if (p.length === 3) return `${p[2]}.${p[1]}.${p[0]}`;
-      return isoDate;
-    }
-
-    function stripTQ(text) {
-      if (!text) return '';
-      return text
-        .replace(/\bTQ-[A-Z0-9-]+\b/gi, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // =========================================================
-    // 3. TABLO ÇİZİMİ
-    // =========================================================
-    function buildRowHtml(r) {
-      const status = r.status || 'HAZIR';
-      const safeName = escapeHtml(r.name || '');
-      const safeFrom = escapeHtml(r.from || '');
-      const safeTo = escapeHtml(r.to || '');
-      const safeAgency = escapeHtml(r.agency || '');
-      const safeFlight = escapeHtml(r.flight || '');
-      const safeNotes = escapeHtml(stripTQ(r.notes || ''));
-
-      return `
-        <tr class="status-${status}">
-          <td><span class="rn-link" onclick="editReservation('${r.id}')">${escapeHtml(r.rn)}</span></td>
-          <td><button class="wa-btn" title="WhatsApp İş Emri Gönder" onclick="openWhatsApp('${r.id}')">💬</button></td>
-          <td>
-            <select class="cell-select" onchange="updateField('${r.id}', 'status', this.value)">
-              <option value="HAZIR" ${status === 'HAZIR' ? 'selected' : ''}>HAZIR</option>
-              <option value="BİTTİ" ${status === 'BİTTİ' ? 'selected' : ''}>BİTTİ</option>
-              <option value="NOSHOW" ${status === 'NOSHOW' ? 'selected' : ''}>NOSHOW</option>
-            </select>
-          </td>
-          <td>${escapeHtml(formatDateShort(r.date))}</td>
-          <td class="time-cell">${escapeHtml(r.time)}</td>
-          <td>${safeFlight}</td>
-          <td>${safeAgency}</td>
-          <td>${safeFrom}</td>
-          <td>${safeTo}</td>
-          <td class="name-cell" title="${escapeHtml(r.phone || '')}">${safeName}</td>
-          <td style="text-align:center;">${escapeHtml(r.pax)}</td>
-          <td>${escapeHtml(r.vehicle || 'VITO')}</td>
-          <td>
-            <select class="cell-select" onchange="updateField('${r.id}', 'driver', this.value)">
-              <option value="" ${!r.driver ? 'selected' : ''}>-----</option>
-              <option value="JOKER" ${r.driver === 'JOKER' ? 'selected' : ''}>JOKER</option>
-            </select>
-          </td>
-          <td>
-            <input type="text" class="cell-input" style="width:95px;" placeholder="Hakediş" value="${escapeHtml(r.hakedis || '')}"
-              onchange="updateField('${r.id}', 'hakedis', this.value)" />
-          </td>
-          <td style="font-weight:700;">${escapeHtml(formatMoney(r.amount, r.currency))}</td>
-          <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis;" title="${safeNotes}">${safeNotes}</td>
-          <td>
-            <button class="icon-btn" title="Düzenle" onclick="editReservation('${r.id}')">✏️</button>
-            <button class="icon-btn" title="Sil" onclick="deleteReservation('${r.id}')">🗑</button>
-          </td>
-        </tr>
-      `;
-    }
-
-    function renderTables() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const dFilter = document.getElementById('dateFilter').value;
-      const sFilter = document.getElementById('statusFilter').value;
-
-      const sorted = [...reservations].sort((a, b) => {
-        const da = (a.date || '') + ' ' + (a.time || '');
-        const db = (b.date || '') + ' ' + (b.time || '');
-        return da.localeCompare(db);
-      });
-
-      const activeList = sorted.filter(r => r.status !== 'BİTTİ');
-      const closedList = sorted.filter(r => r.status === 'BİTTİ');
-
-      document.getElementById('badge-active').textContent = activeList.length;
-      document.getElementById('badge-closed').textContent = closedList.length;
-
-      const filteredActive = activeList.filter(r => {
-        if (dFilter && r.date !== dFilter) return false;
-        if (sFilter !== 'ALL' && r.status !== sFilter) return false;
-        if (q) {
-          const hay = [r.rn, r.name, r.from, r.to, r.agency, r.flight, r.phone, r.notes].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const activeBody = document.getElementById('activeTableBody');
-      activeBody.innerHTML = filteredActive.length
-        ? filteredActive.map(buildRowHtml).join('')
-        : `<tr><td colspan="17" class="empty-state">Henüz aktif rezervasyon yok. Yukarıdan <strong>PDF YÜKLE</strong> veya <strong>+ YENİ REZERVASYON</strong> ile ekleyebilirsin.</td></tr>`;
-
-      const closedBody = document.getElementById('closedTableBody');
-      closedBody.innerHTML = closedList.length
-        ? closedList.map(buildRowHtml).join('')
-        : `<tr><td colspan="17" class="empty-state">Kapanan (BİTTİ) iş bulunmuyor.</td></tr>`;
-    }
-
-    function renderKasa() {
-      const totalJobs = reservations.length;
-      const readyJobs = reservations.filter(r => r.status === 'HAZIR').length;
-      const doneJobs = reservations.filter(r => r.status === 'BİTTİ').length;
-      const noshowJobs = reservations.filter(r => r.status === 'NOSHOW').length;
-
-      document.getElementById('kasaStats').innerHTML = `
-        <div class="stat-card"><div class="label">Toplam Kayıt</div><div class="val">${totalJobs}</div></div>
-        <div class="stat-card"><div class="label">HAZIR</div><div class="val" style="color:var(--accent);">${readyJobs}</div></div>
-        <div class="stat-card"><div class="label">BİTTİ (Kapanan)</div><div class="val" style="color:var(--yellow);">${doneJobs}</div></div>
-        <div class="stat-card"><div class="label">NOSHOW</div><div class="val" style="color:#ef4444;">${noshowJobs}</div></div>
-      `;
-
-      const totals = { '£': 0, '€': 0, '$': 0, 'TL': 0 };
-      reservations.forEach(r => {
-        const cur = r.currency || '£';
-        if (totals[cur] === undefined) totals[cur] = 0;
-        totals[cur] += Number(r.amount || 0);
-      });
-
-      document.getElementById('kasaBreakdown').innerHTML = Object.entries(totals).map(([cur, val]) => `
-        <div class="stat-card">
-          <div class="label">Toplam (${cur})</div>
-          <div class="val" style="color:var(--green);">${formatMoney(val, cur)}</div>
-        </div>
-      `).join('');
-    }
-
-    function updateField(id, field, value) {
-      const item = reservations.find(r => r.id === id);
-      if (!item) return;
-      item[field] = value;
-      saveData();
-      if (field === 'status') {
-        showToast(`${item.rn} durumu ${value} olarak güncellendi.`, 'success');
-      }
-    }
-
-    function deleteReservation(id) {
-      if (!confirm('Bu rezervasyonu silmek istediğine emin misin?')) return;
-      reservations = reservations.filter(r => r.id !== id);
-      saveData();
-      showToast('Rezervasyon silindi.');
-    }
-
-    function clearAllData() {
-      if (!confirm('TÜM rezervasyon kayıtları silinecek. Emin misin?')) return;
-      reservations = [];
-      saveData();
-      showToast('Tüm kayıtlar temizlendi.');
-    }
-
-    function clearFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('dateFilter').value = '';
-      document.getElementById('statusFilter').value = 'ALL';
-      renderTables();
-    }
-
-    // =========================================================
-    // 4. WHATSAPP TEK TIK ŞABLONU
-    // =========================================================
-    function openWhatsApp(id) {
-      const r = reservations.find(x => x.id === id);
-      if (!r) return;
-
-      const msg = [
-        `Tarih/Saat: ${formatDateFull(r.date)} ${r.time || ''}`.trim(),
-        `Uçuş/Oda: ${r.flight || '-'}`,
-        `Güzergah: ${r.from || '-'} -> ${r.to || '-'}`,
-        `Yolcu: ${r.name || '-'} (${r.pax || 1} Kişi)`,
-        `Araç: ${r.vehicle || 'VITO'}`,
-        `*${formatMoney(r.amount, r.currency)} TAHSİLAT*`
-      ].join('\n');
-
-      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
-    }
-
-    // =========================================================
-    // 5. FORM EKLEME / DÜZENLEME
-    // =========================================================
-    function resetForm() {
-      document.getElementById('editId').value = '';
-      document.getElementById('formTitle').textContent = 'Yeni Rezervasyon Ekle';
-      document.getElementById('f_direction').value = 'ONE_WAY';
-      document.getElementById('f_date').value = '';
-      document.getElementById('f_time').value = '';
-      document.getElementById('f_flight').value = '';
-      document.getElementById('f_agency').value = '';
-      document.getElementById('f_pax').value = '1';
-      document.getElementById('f_from').value = 'ANTALYA AIRPORT';
-      document.getElementById('f_to').value = '';
-      document.getElementById('f_vehicle').value = 'VITO';
-      document.getElementById('f_name').value = '';
-      document.getElementById('f_phone').value = '';
-      document.getElementById('f_amount').value = '0';
-      document.getElementById('f_currency').value = '£';
-      document.getElementById('f_driver').value = '';
-      document.getElementById('f_hakedis').value = '';
-      document.getElementById('f_status').value = 'HAZIR';
-      document.getElementById('f_notes').value = '';
-      document.getElementById('f_ret_date').value = '';
-      document.getElementById('f_ret_time').value = '';
-      document.getElementById('f_ret_flight').value = '';
-      document.getElementById('f_ret_amount').value = '0';
-      document.getElementById('f_ret_notes').value = 'DÖNÜŞ';
-      toggleReturnBox();
-    }
-
-    function editReservation(id) {
-      const r = reservations.find(x => x.id === id);
-      if (!r) return;
-      document.getElementById('editId').value = r.id;
-      document.getElementById('formTitle').textContent = `Rezervasyon Düzenle (RN: ${r.rn})`;
-      document.getElementById('f_direction').value = 'ONE_WAY';
-      document.getElementById('f_date').value = r.date || '';
-      document.getElementById('f_time').value = r.time || '';
-      document.getElementById('f_flight').value = r.flight || '';
-      document.getElementById('f_agency').value = r.agency || '';
-      document.getElementById('f_pax').value = r.pax || 1;
-      document.getElementById('f_from').value = r.from || '';
-      document.getElementById('f_to').value = r.to || '';
-      document.getElementById('f_vehicle').value = r.vehicle || 'VITO';
-      document.getElementById('f_name').value = r.name || '';
-      document.getElementById('f_phone').value = r.phone || '';
-      document.getElementById('f_amount').value = r.amount || 0;
-      document.getElementById('f_currency').value = r.currency || '£';
-      document.getElementById('f_driver').value = r.driver || '';
-      document.getElementById('f_hakedis').value = r.hakedis || '';
-      document.getElementById('f_status').value = r.status || 'HAZIR';
-      document.getElementById('f_notes').value = r.notes || '';
-      toggleReturnBox();
-      switchTab('yeni');
-    }
-
-    function saveReservationForm() {
-      const editId = document.getElementById('editId').value;
-      const date = document.getElementById('f_date').value;
-      const time = document.getElementById('f_time').value;
-      const from = document.getElementById('f_from').value.trim();
-      const to = document.getElementById('f_to').value.trim();
-      const name = document.getElementById('f_name').value.trim().toUpperCase();
-      const phone = document.getElementById('f_phone').value.trim();
-      const pax = parseInt(document.getElementById('f_pax').value, 10) || 1;
-      const vehicle = document.getElementById('f_vehicle').value;
-      const agency = document.getElementById('f_agency').value.trim().toUpperCase();
-      const flight = document.getElementById('f_flight').value.trim().toUpperCase();
-      const amount = parseFloat(document.getElementById('f_amount').value) || 0;
-      const currency = document.getElementById('f_currency').value;
-      const driver = document.getElementById('f_driver').value;
-      const hakedis = document.getElementById('f_hakedis').value.trim();
-      const status = document.getElementById('f_status').value;
-      const notes = stripTQ(document.getElementById('f_notes').value);
-
-      if (editId) {
-        const idx = reservations.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          reservations[idx] = {
-            ...reservations[idx],
-            date, time, from, to, name, phone, pax, vehicle, agency, flight, amount, currency, driver, hakedis, status, notes
-          };
-          saveData();
-          showToast('Rezervasyon güncellendi.', 'success');
-        }
-      } else {
-        const rn = getNextRN();
-        reservations.push({
-          id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          rn, status, date, time, flight, agency, from, to, name, phone, pax, vehicle, driver, hakedis, amount, currency, notes
-        });
-
-        if (document.getElementById('f_direction').value === 'ROUND_TRIP') {
-          const retDate = document.getElementById('f_ret_date').value || date;
-          const retTime = document.getElementById('f_ret_time').value || '';
-          const retFlight = document.getElementById('f_ret_flight').value.trim().toUpperCase();
-          const retAmount = parseFloat(document.getElementById('f_ret_amount').value) || 0;
-          const retNotes = stripTQ(document.getElementById('f_ret_notes').value || 'DÖNÜŞ');
-          reservations.push({
-            id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
-            rn: getNextRN(),
-            status: 'HAZIR',
-            date: retDate,
-            time: retTime,
-            flight: retFlight,
-            agency,
-            from: to || 'OTEL',
-            to: from || 'ANTALYA AIRPORT',
-            name, phone, pax, vehicle,
-            driver: '',
-            hakedis: '',
-            amount: retAmount,
-            currency,
-            notes: retNotes
-          });
-        }
-        saveData();
-        showToast('Rezervasyon kaydedildi.', 'success');
-      }
-
-      resetForm();
-      switchTab('rez');
-    }
-
-    // =========================================================
-    // 6. AKILLI KOMUT / ASİSTAN
-    // =========================================================
-    function runSmartCommand() {
-      const input = (document.getElementById('smartInput').value || '').trim();
-      if (!input) return;
-      const lower = input.toLowerCase();
-
-      let target = null;
-      const rnMatch = input.match(/\b(2\d{4})\b/);
-      if (rnMatch) {
-        target = reservations.find(r => r.rn === rnMatch[1]);
-      }
-      if (!target) {
-        target = reservations.find(r => {
-          const parts = (r.name || '').toLowerCase().split(/\s+/);
-          return parts.some(p => p.length >= 3 && lower.includes(p));
-        });
-      }
-      if (!target) {
-        showToast('Komuttaki RN veya yolcu adı bulunamadı.', 'error');
-        return;
-      }
-
-      if (lower.includes('dönüş') || lower.includes('donus')) {
-        const retRow = reservations.find(r =>
-          r.name === target.name &&
-          ((r.to || '').toUpperCase().includes('AIRPORT') || (r.notes || '').toUpperCase().includes('DÖNÜŞ'))
-        );
-        if (retRow) target = retRow;
-      }
-
-      if (lower.includes('bitti') || lower.includes('tamam')) {
-        target.status = 'BİTTİ';
-        saveData();
-        document.getElementById('smartInput').value = '';
-        showToast(`${target.name} (RN:${target.rn}) BİTTİ yapıldı ve Kapanan İşler'e taşındı.`, 'success');
-        return;
-      }
-      if (lower.includes('noshow') || lower.includes('no show')) {
-        target.status = 'NOSHOW';
-        saveData();
-        document.getElementById('smartInput').value = '';
-        showToast(`${target.name} (RN:${target.rn}) NOSHOW olarak işaretlendi.`, 'success');
-        return;
-      }
-      if (lower.includes('hazır') || lower.includes('hazir')) {
-        target.status = 'HAZIR';
-        saveData();
-        document.getElementById('smartInput').value = '';
-        showToast(`${target.name} (RN:${target.rn}) HAZIR yapıldı.`, 'success');
-        return;
-      }
-
-      if (lower.includes('hakediş') || lower.includes('hakedis')) {
-        const m = input.match(/(\d+(?:[.,]\d+)?)\s*(tl|eur|€|gbp|£|usd|\$)?/i);
-        if (m) {
-          target.driver = 'JOKER';
-          target.hakedis = `${m[1]} ${(m[2] || 'TL').toUpperCase()}`;
-          saveData();
-          document.getElementById('smartInput').value = '';
-          showToast(`${target.name} kaptan hakedişi "${target.hakedis}" olarak kaydedildi.`, 'success');
-          return;
-        }
-      }
-
-      const moneyMatch = input.match(/(\d+(?:[.,]\d+)?)\s*(pound|gbp|£|euro|eur|€|dolar|usd|\$|tl)/i);
-      if (moneyMatch) {
-        const val = parseFloat(moneyMatch[1].replace(',', '.'));
-        const curRaw = moneyMatch[2].toLowerCase();
-        let cur = '£';
-        if (['euro', 'eur', '€'].includes(curRaw)) cur = '€';
-        else if (['dolar', 'usd', '$'].includes(curRaw)) cur = '$';
-        else if (curRaw === 'tl') cur = 'TL';
-
-        target.amount = val;
-        target.currency = cur;
-        saveData();
-        document.getElementById('smartInput').value = '';
-        showToast(`${target.name} (RN:${target.rn}) tutarı ${formatMoney(val, cur)} olarak güncellendi.`, 'success');
-        return;
-      }
-
-      showToast('Komut anlaşılamadı. Örn: "Karen dönüşe 60 pound ekle" veya "Karen hakediş 1500 TL"', 'error');
-    }
-
-    // =========================================================
-    // 7. JSON YEDEKLE / GERİ YÜKLE
-    // =========================================================
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(reservations, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `vip_transfer_yedek_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      showToast('Yedek dosyası indirildi.', 'success');
-    }
-
-    document.getElementById('jsonInput').addEventListener('change', function (e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed)) {
-            reservations = parsed;
-            saveData();
-            showToast(`${parsed.length} kayıt başarıyla yüklendi.`, 'success');
-          } else {
-            showToast('Geçersiz yedek dosyası.', 'error');
-          }
-        } catch (err) {
-          showToast('JSON okuma hatası: ' + err.message, 'error');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    // =========================================================
-    // 8. ÇİFT FORMATLI PDF YÜKLEYİCİ
-    // =========================================================
-    function setupPdfWorker() {
-      if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        return true;
-      }
-      return false;
-    }
-
-    function triggerPdfUpload() {
-      const inp = document.getElementById('pdfInput');
-      inp.value = '';
-      inp.click();
-    }
-
-    document.getElementById('pdfInput').addEventListener('change', async function (e) {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-
-      if (!setupPdfWorker()) {
-        showToast('PDF okuyucu kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.', 'error');
-        return;
-      }
-
-      let totalAdded = 0;
-
-      for (const file of files) {
-        try {
-          const buf = await file.arrayBuffer();
-          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-          let fullText = '';
-
-          for (let p = 1; p <= pdf.numPages; p++) {
-            const page = await pdf.getPage(p);
-            const content = await page.getTextContent();
-            const rowsMap = [];
-            for (const item of content.items) {
-              const str = (item.str || '').trim();
-              if (!str) continue;
-              const y = Math.round(item.transform[5]);
-              const x = item.transform[4];
-              let row = rowsMap.find(r => Math.abs(r.y - y) <= 5);
-              if (!row) {
-                row = { y, items: [] };
-                rowsMap.push(row);
-              }
-              row.items.push({ x, str });
-            }
-            rowsMap.sort((a, b) => b.y - a.y);
-            const pageLines = rowsMap.map(r => {
-              r.items.sort((a, b) => a.x - b.x);
-              return r.items.map(i => i.str).join(' | ');
-            });
-            fullText += pageLines.join('\n') + '\n';
-          }
-
-          const added = parseZamirPdfText(fullText);
-          totalAdded += added;
-        } catch (err) {
-          console.error('PDF okuma hatası:', err);
-          showToast(`PDF okunamadı (${file.name}): ${err.message}`, 'error');
-        }
-      }
-
-      if (totalAdded > 0) {
-        saveData();
-        showToast(`✅ PDF başarıyla okundu! ${totalAdded} satır tabloya eklendi.`, 'success');
-      } else {
-        showToast('PDF içinde uygun rezervasyon satırı bulunamadı.', 'error');
-      }
-
-      e.target.value = '';
-    });
-
-    const TR_MONTHS = {
-      oca: '01', ocak: '01',
-      şub: '02', sub: '02', şubat: '02', subat: '02',
-      mar: '03', mart: '03',
-      nis: '04', nisan: '04',
-      may: '05', mayıs: '05', mayis: '05',
-      haz: '06', haziran: '06',
-      tem: '07', temmuz: '07',
-      ağu: '08', agu: '08', ağustos: '08', agustos: '08',
-      eyl: '09', eylül: '09', eylul: '09',
-      eki: '10', ekim: '10',
-      kas: '11', kasım: '11', kasim: '11',
-      ara: '12', aralık: '12', aralik: '12'
-    };
-
-    function parseTrDateToIso(str) {
-      if (!str) return '';
-      let m = str.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);
-      if (m) {
-        const dd = m[1].padStart(2, '0');
-        const mm = m[2].padStart(2, '0');
-        const yy = m[3].length === 2 ? '20' + m[3] : m[3];
-        return `${yy}-${mm}-${dd}`;
-      }
-      m = str.match(/(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{2,4})/);
-      if (m) {
-        const dd = m[1].padStart(2, '0');
-        const monKey = m[2].toLowerCase().slice(0, 3);
-        const mm = TR_MONTHS[monKey] || TR_MONTHS[m[2].toLowerCase()] || '01';
-        const yy = m[3].length === 2 ? '20' + m[3] : m[3];
-        return `${yy}-${mm}-${dd}`;
-      }
-      return '';
-    }
-
-    function normalizeCurrency(raw) {
-      const s = (raw || '').toUpperCase();
-      if (s.includes('£') || s.includes('GBP')) return '£';
-      if (s.includes('€') || s.includes('EUR')) return '€';
-      if (s.includes('$') || s.includes('USD')) return '$';
-      if (s.includes('TL') || s.includes('TRY')) return 'TL';
-      return '£';
-    }
-
-    function extractFlightCode(text) {
-      if (!text) return '';
-      const cleaned = stripTQ(text);
-      const m = cleaned.match(/\b([A-Z]{2,3}\d{3,4})\b/);
-      return m ? m[1] : '';
-    }
-
-    function parseReturnInfo(desc) {
-      if (!desc) return null;
-      const m = desc.match(/RETURN\s+(\d{1,2}[./]\d{1,2}[./]\d{2,4})\s+(?:AT\s+)?(\d{1,2}[:.]\d{2})(?:\s+([A-Z]{2,3}\d{3,4}))?/i);
-      if (!m) return null;
-      const isoDate = parseTrDateToIso(m[1].replace(/\//g, '.'));
-      const time = m[2].replace('.', ':').padStart(5, '0');
-      const flight = m[3] ? m[3].toUpperCase() : '';
-      return { date: isoDate, time, flight };
-    }
-
-    function parseZamirPdfText(fullText) {
-      let addedCount = 0;
-      const upper = fullText.toUpperCase();
-
-      const isFormatB = upper.includes('TUR: ZAMIRTRANSFER') || upper.includes('BİLET NO') || upper.includes('BILET NO') || /\b\d+\+\d+\+\d+\b/.test(fullText);
-
-      if (isFormatB) {
-        let baseDate = '';
-        const footerDate = fullText.match(/Tarih:\s*[\|\s]*(\d{1,2}\.\d{1,2}\.\d{2,4})/i);
-        if (footerDate) baseDate = parseTrDateToIso(footerDate[1]);
-
-        const lines = fullText.split('\n');
-        for (let i = 0; i < lines.length; i++) {
-          const line = lines[i];
-          const paxMatch = line.match(/\b(\d+)\+(\d+)\+(\d+)\b/);
-          if (!paxMatch) continue;
-
-          let combined = line;
-          if (lines[i + 1] && !lines[i + 1].match(/\b\d+\+\d+\+\d+\b/) && !lines[i + 1].toLowerCase().includes('tarih:')) {
-            combined += ' | ' + lines[i + 1];
-          }
-
-          const cols = combined.split('|').map(s => s.trim()).filter(Boolean);
-          const pax = parseInt(paxMatch[1], 10) + parseInt(paxMatch[2], 10) + parseInt(paxMatch[3], 10);
-
-          const phoneMatch = combined.match(/(\+?\d{10,15})/);
-          const phone = phoneMatch ? phoneMatch[1] : '';
-
-          const timeMatch = line.match(/\b([0-2]?\d:[0-5]\d)\b/);
-          const time = timeMatch ? timeMatch[1].padStart(5, '0') : '00:00';
-
-          let amount = 0;
-          let currency = '€';
-          const moneyMatch = combined.match(/(\d+(?:[.,]\d{2}))\s*\|\s*(EUR|GBP|USD|TRY|TL|€|£|\$)/i);
-          if (moneyMatch) {
-            amount = parseFloat(moneyMatch[1].replace(',', '.'));
-            currency = normalizeCurrency(moneyMatch[2]);
-          }
-
-          let hotel = cols[1] || 'OTEL';
-          hotel = hotel.replace(/^\d+\s*/, '').trim();
-
-          let name = '';
-          for (const c of cols) {
-            if (/[A-Za-zÇĞİÖŞÜçğıöşü]{3,}/.test(c) &&
-                !c.includes('RETURN') &&
-                !c.includes(hotel) &&
-                !/^(EUR|GBP|USD|TL|TRY|STEVIE|PC\d+|LS\d+|EZY\d+|\d+)$/i.test(c) &&
-                !/\d+\+\d+\+\d+/.test(c) &&
-                !/\d{2}:\d{2}/.test(c)) {
-              const cleanedName = c.replace(/\+?\d{10,15}/g, '').trim();
-              if (cleanedName.split(/\s+/).length >= 2) {
-                name = cleanedName.toUpperCase();
-                break;
-              }
-            }
-          }
-
-          let agency = '';
-          const lastCol = cols[cols.length - 1] || '';
-          if (lastCol && lastCol.length >= 3 && !/^(GB|DE|UK|RU|TR|EUR|GBP|USD|TL)$/i.test(lastCol) && !lastCol.match(/\d/)) {
-            agency = lastCol.toUpperCase();
-          }
-
-          const flight = extractFlightCode(combined.split(/RETURN/i)[0]);
-          const retInfo = parseReturnInfo(combined);
-          const notes = stripTQ(combined.match(/PC\d+.*|LS\d+.*|private.*/i)?.[0] || '');
-
-          const rn = getNextRN();
-          reservations.push({
-            id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            rn,
-            status: 'HAZIR',
-            date: baseDate || new Date().toISOString().slice(0, 10),
-            time,
-            flight,
-            agency,
-            from: 'ANTALYA AIRPORT',
-            to: hotel,
-            name: name || 'MİSAFİR',
-            phone,
-            pax,
-            vehicle: 'VITO',
-            driver: '',
-            hakedis: '',
-            amount,
-            currency,
-            notes
-          });
-          addedCount++;
-
-          if (retInfo) {
-            reservations.push({
-              id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
-              rn: getNextRN(),
-              status: 'HAZIR',
-              date: retInfo.date || baseDate,
-              time: retInfo.time,
-              flight: retInfo.flight,
-              agency,
-              from: hotel,
-              to: 'ANTALYA AIRPORT',
-              name: name || 'MİSAFİR',
-              phone,
-              pax,
-              vehicle: 'VITO',
-              driver: '',
-              hakedis: '',
-              amount: 0,
-              currency,
-              notes: 'DÖNÜŞ'
-            });
-            addedCount++;
-          }
-        }
-        return addedCount;
-      }
-
-      const lines = fullText.split('\n');
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        const dateMatch = line.match(/(\d{1,2})\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)\s+(\d{2,4})/i);
-        if (!dateMatch) continue;
-        if (line.includes('rezervasyon') && line.includes('kişi')) continue;
-
-        let combined = line;
-        if (lines[i + 1] && !lines[i + 1].match(/\d{1,2}\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)\s+\d{2,4}/i) && lines[i + 1].trim().length > 2) {
-          combined += ' | ' + lines[i + 1];
-        }
-
-        const isoDate = parseTrDateToIso(dateMatch[0]);
-        const cols = combined.split('|').map(s => s.trim()).filter(Boolean);
-
-        const times = [...combined.matchAll(/\b([0-2]?\d:[0-5]\d)\b/g)].map(m => m[1]);
-        const realTime = times.find(t => t !== '00:00') || times[0] || '00:00';
-
-        const phoneMatch = combined.match(/(\+?\d{10,15})/);
-        const phone = phoneMatch ? phoneMatch[1] : '';
-
-        let amount = 0;
-        let currency = '£';
-        const restMatch = combined.match(/(\d+(?:[.,]\d+)?)\s*(£|€|\$|GBP|EUR|USD|TL)/i);
-        if (restMatch) {
-          amount = parseFloat(restMatch[1].replace(',', '.'));
-          currency = normalizeCurrency(restMatch[2]);
-        }
-
-        let pax = 1;
-        const afterDate = combined.slice(combined.indexOf(dateMatch[0]) + dateMatch[0].length);
-        const paxM = afterDate.match(/[\|\s]+(\d{1,2})[\|\s]+/);
-        if (paxM) pax = parseInt(paxM[1], 10);
-
-        let hotel = '';
-        for (const c of cols) {
-          const cleanC = c
-            .replace(/\d{1,2}\s+(Oca|Şub|Sub|Mar|Nis|May|Haz|Tem|Ağu|Agu|Eyl|Eki|Kas|Ara)\s+\d{2,4}/gi, '')
-            .replace(/^\d+\s+/, '')
-            .trim();
-          if (cleanC.length >= 4 &&
-              !/\bTQ-/i.test(cleanC) &&
-              !/\b\d{2}:\d{2}\b/.test(cleanC) &&
-              !/\+?\d{10,15}/.test(cleanC) &&
-              !/(£|€|\$|one way|return|private|transfer)/i.test(cleanC) &&
-              !/^(GB|UK|DE|TR|RU|0|\d+)$/i.test(cleanC)) {
-            hotel = cleanC;
-            break;
-          }
-        }
-        if (!hotel) hotel = 'OTEL';
-
-        let name = '';
-        const nameCandidates = cols.filter(c =>
-          c !== hotel &&
-          !/\bTQ-/i.test(c) &&
-          !/(one way|return|private|transfer|£|€|\$|\d{2}:\d{2})/i.test(c) &&
-          !/\+?\d{10,15}/.test(c) &&
-          !/^(GB|UK|DE|TR|RU|\d+)$/i.test(c)
-        );
-        if (nameCandidates.length > 0) {
-          name = nameCandidates[0].replace(/^\d+\s*/, '').trim().toUpperCase();
-        }
-
-        let agency = '';
-        if (nameCandidates.length >= 2) {
-          agency = nameCandidates[nameCandidates.length - 1].toUpperCase();
-        }
-
-        const flight = extractFlightCode(combined.split(/RETURN/i)[0]);
-        const retInfo = parseReturnInfo(combined);
-        const notes = stripTQ(
-          (combined.match(/(?:one way|Mercedes|private|van).*/i)?.[0] || '')
-            .replace(/(\d+(?:[.,]\d+)?)\s*(£|€|\$)/g, '')
-            .replace(/\b(GB|UK|DE|TR|RU)\b/g, '')
-            .trim()
-        );
-
-        const rn = getNextRN();
-        reservations.push({
-          id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          rn,
-          status: 'HAZIR',
-          date: isoDate || new Date().toISOString().slice(0, 10),
-          time: realTime,
-          flight,
-          agency,
-          from: 'ANTALYA AIRPORT',
-          to: hotel,
-          name: name || 'MİSAFİR',
-          phone,
-          pax,
-          vehicle: 'VITO',
-          driver: '',
-          hakedis: '',
-          amount,
-          currency,
-          notes
-        });
-        addedCount++;
-
-        if (retInfo) {
-          reservations.push({
-            id: 'id_' + (Date.now() + 1) + '_' + Math.random().toString(36).slice(2, 6),
-            rn: getNextRN(),
-            status: 'HAZIR',
-            date: retInfo.date || isoDate,
-            time: retInfo.time,
-            flight: retInfo.flight,
-            agency,
-            from: hotel,
-            to: 'ANTALYA AIRPORT',
-            name: name || 'MİSAFİR',
-            phone,
-            pax,
-            vehicle: 'VITO',
-            driver: '',
-            hakedis: '',
-            amount: 0,
-            currency,
-            notes: 'DÖNÜŞ'
-          });
-          addedCount++;
-        }
-      }
-
-      return addedCount;
-    }
-
-    // Başlangıç
-    loadData();
-    renderTables();
-    renderKasa();
-  </script>
-</body>
-</html>
+      padding: 4
